@@ -1,6 +1,6 @@
 ---
 name: runner
-description: Runs the test, lint, build or scan commands it is given and returns only the failures. Started by the build skill.
+description: Runs the test, lint, build or scan commands it is given and returns only the failures. Started by the build, verify and release skills.
 model: haiku
 effort: low
 maxTurns: 15
