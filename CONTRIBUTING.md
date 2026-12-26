@@ -16,3 +16,11 @@ Never push directly to `release`. To undo a release, revert it on `main` and shi
 - No `bin/` folder, archives, compiled files, symbolic links, submodules or Git LFS.
 - No package launchers or package installs inside the plugin.
 - Non-image files stay under 256 KiB, and the plugin stays under 512 files.
+
+## Documentation site
+
+The site is built by GitHub Pages from the `docs/` folder with Jekyll. Each page is a Markdown file, and `docs/_data/nav.yml` holds the menu.
+
+- Update the pages in the same change that alters a skill or an agent.
+- State only what the skills, the agents or official documentation say. `docs/tested.md` lists what has and has not run.
+- In the Pages settings, publish the `release` branch and the `/docs` folder, so that the site matches the released version.

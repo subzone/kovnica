@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}Kovnica documentation{% else %}{{ page.title }} · Kovnica{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/icon.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icon.svg' | relative_url }}" alt="" width="36" height="36">Kovnica</a>
+    <a class="source" href="https://github.com/{{ site.repository }}">GitHub</a>
+  </header>
+  <div class="frame">
+    <nav aria-label="Documentation">
+      <details open>
+        <summary>Pages</summary>
+        {% for group in site.data.nav %}
+        <p>{{ group.title }}</p>
+        <ul>
+          {% for item in group.pages %}
+          <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </details>
+    </nav>
+    <main id="content">
+      {{ content }}
+      <footer>
+        <p>Kovnica is MIT licensed. <a href="https://github.com/{{ site.repository }}/blob/release/docs/{{ page.path }}">Source of this page</a></p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    // On a phone the page list starts closed, so the text comes first.
+    if (window.matchMedia("(max-width: 800px)").matches) document.querySelector("nav details").open = false;
+    // Wide tables scroll inside their own box instead of moving the page.
+    document.querySelectorAll("main table").forEach(function (table) {
+      var box = document.createElement("div");
+      box.className = "table";
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", "Table");
+      table.replaceWith(box);
+      box.append(table);
+    });
+  </script>
+</body>
+</html>

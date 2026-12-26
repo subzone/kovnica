@@ -1,0 +1,88 @@
+:root {
+  --ink: #17232e;
+  --soft: #4d5a66;
+  --paper: #ffffff;
+  --panel: #f3f5f6;
+  --line: #d5dbdf;
+  --link: #7a4b00;
+  --gold: #e3a43b;
+  --navy: #17232e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e7ebee;
+    --soft: #a9b5bf;
+    --paper: #111a23;
+    --panel: #1b2833;
+    --line: #33424f;
+    --link: #f0b95c;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--link); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--paper); z-index: 1; }
+
+.top { display: flex; align-items: center; gap: .75rem; padding: .7rem 1.5rem; background: var(--navy); color: #fff; }
+.top a { color: #fff; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.brand { display: flex; align-items: center; gap: .5rem; font-size: 1.2rem; font-weight: 700; }
+.source { margin-left: auto; }
+
+.frame { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
+nav { padding: 2rem 0; font-size: .97rem; }
+nav details { position: sticky; top: 2rem; }
+nav summary { display: none; }
+nav p { margin: 1.2rem 0 .3rem; color: var(--soft); font-size: .88rem; }
+nav p:first-of-type { margin-top: 0; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li a { display: block; padding: .25rem .7rem; border-radius: 6px; color: var(--ink); text-decoration: none; }
+nav li a:hover { background: var(--panel); }
+nav li a[aria-current] { background: var(--gold); color: var(--navy); font-weight: 600; }
+
+main { padding: 2rem 0 4rem; }
+main > :not(.table):not(.path) { max-width: 44rem; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: 2.2rem; letter-spacing: -.02em; }
+h2 { margin: 2.6rem 0 .7rem; font-size: 1.5rem; letter-spacing: -.01em; }
+h3 { margin: 1.8rem 0 .5rem; font-size: 1.15rem; }
+li { margin: .3rem 0; }
+code { padding: .12em .35em; border-radius: 4px; background: var(--panel); font: .9em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { padding: 1rem 1.2rem; border-radius: 8px; background: var(--panel); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+blockquote { margin: 1.5rem 0; padding: .9rem 1.2rem; border-radius: 8px; background: var(--panel); }
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+.table { margin: 1.2rem 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+th, td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+td:first-child code { white-space: nowrap; }
+footer { margin-top: 4rem; color: var(--soft); font-size: .92rem; }
+
+/* The path from intent to production, on the overview page. */
+.path { list-style: none; max-width: 52rem; margin: 1.5rem 0; padding: 0; }
+.path li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 15rem; gap: 1.2rem; align-items: baseline; margin: 0; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.path code { padding: 0; background: none; font-weight: 600; }
+.gate { display: flex; gap: .55rem; }
+.gate::before { content: ""; flex: none; width: .85rem; height: .85rem; margin-top: .38rem; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 3px var(--navy); }
+
+@media (max-width: 800px) {
+  .frame { display: block; padding: 0 1.1rem; }
+  .top { padding: .7rem 1.1rem; }
+  nav { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  nav summary { display: list-item; cursor: pointer; font-weight: 600; }
+  nav details[open] summary { margin-bottom: 1rem; }
+  main { padding-top: 1.5rem; }
+  h1 { font-size: 1.85rem; }
+  .path li { grid-template-columns: 1fr; gap: .15rem; }
+  table { min-width: 34rem; }
+}
