@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- Plainer wording for manual approval and allowed models. The rules are the same.
+
 ## 0.3.6
 
 - Plainer wording in the README, skills and agents, without shell commands and settings names, as the plugin directory asks. The steps and safety rules are the same.

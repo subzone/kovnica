@@ -16,7 +16,7 @@ Kovnica is a plugin for Claude Code that takes a described intent from your boar
 | `/kovnica:release` | Deploys a version to dev or QA with your own pipeline, and prepares the production release | You approve each deployment, and you start production |
 | `/kovnica:verify` | Checks QA with scans, manual testing, synthetic users and a scoped security test | You accept the result |
 
-Each agent runs on the cheapest model expected to suit its job: Haiku for tickets, test runs and synthetic users, Sonnet for requirements, design, code, pipelines and tests, and Opus for architecture, code review and security. A developer moves up to Opus only after two failed fixes. If your settings limit which models Claude Code may use, allow Haiku, Sonnet and Opus. Otherwise Claude Code runs the agents on another model, and the token savings are lost.
+Each agent runs on the cheapest model expected to suit its job: Haiku for tickets, test runs and synthetic users, Sonnet for requirements, design, code, pipelines and tests, and Opus for architecture, code review and security. A developer moves up to Opus only after two failed fixes. If only certain models are allowed on your computer, include Haiku, Sonnet and Opus. Otherwise the agents run on another model, and the token savings are lost.
 
 Kovnica is tested in Claude Code only. Its agents do most of the work, and not every Claude app loads a plugin's agents.
 
@@ -32,10 +32,10 @@ The [documentation site](https://subzone.github.io/kovnica/) covers installation
 - Most commands hand work to the plugin's own agents. They run in your session, with your access.
 - It writes documents under `docs/kovnica/` in your repository. `/kovnica:build` also changes code and tests on a new branch.
 - `/kovnica:build` runs your project's own test, lint and build commands. After you approve, it pushes the branch and opens a pull request with your code host's own tool and your sign-in there. It never merges.
-- `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. The skill tells Claude never to start or approve a production deployment. That is an instruction, not a lock: Claude Code works with your own code host sign-in. Block your production workflow in Claude Code and protect it on the code host, as the [safety page](https://subzone.github.io/kovnica/safety.html#lock-production) shows.
+- `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. The skill tells Claude never to start or approve a production deployment. That is an instruction, not a lock: Claude works with your own code host sign-in. Block your production workflow on your computer and protect it on the code host, as the [safety page](https://subzone.github.io/kovnica/safety.html#lock-production) shows.
 - `/kovnica:release` and `/kovnica:verify` offer to save their records with a pull request.
 - `/kovnica:verify` runs the scan commands your repository has, and sends requests to the test environment you name. It adds no scanner.
-- The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. The agent sends them with shell commands, so set Claude Code to ask before each command during this test. It has no exploit code, does not guess sign-in details and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
+- The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. The agent sends them from your computer, so use manual approval for every step of this test. It has no exploit code, does not guess sign-in details and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
 - Test output may go to a temporary file.
 - `/kovnica:tickets` creates, links and updates tickets and pages, and moves the tickets of merged tasks to done, through the board and wiki tools you connected and after you confirm. It never deletes them.
 - The architect, DevOps and security agents may search the web and read public pages, such as cloud prices and security advisories.
@@ -54,9 +54,9 @@ This section changes with every release that changes the behavior.
 
 ## Troubleshooting
 
-- **The agents run on a more expensive model than described.** Your settings probably limit which models Claude Code may use. The [setup page](https://subzone.github.io/kovnica/setup.html) shows how to allow Haiku, Sonnet and Opus.
+- **The agents run on a more expensive model than described.** Haiku, Sonnet and Opus are probably not all allowed on your computer. The [setup page](https://subzone.github.io/kovnica/setup.html) shows how to allow them.
 - **No board or wiki is found.** Connect one, such as Atlassian for Jira and Confluence, then start a new session and run `/kovnica:setup`. Without a board, skip `/kovnica:tickets`. The other steps work from the files in `docs/kovnica/`.
-- **A command is blocked.** Claude Code or a rule on your computer refused it. Kovnica does not work around that. Allow the command yourself, or run it and tell Claude the result.
+- **A command is blocked.** Claude or a rule on your computer refused it. Kovnica does not work around that. Allow the command yourself, or run it and tell Claude the result.
 - **A step says that an earlier step comes first.** It reads the approvals in `docs/kovnica/<name>/status.md`. Run the step it names.
 - **A run stopped halfway.** Start the same command again with the same name. Finished documents stay in `docs/kovnica/`, and tickets that already have a key are updated, not created twice.
 

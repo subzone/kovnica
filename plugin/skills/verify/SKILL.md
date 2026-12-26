@@ -47,7 +47,7 @@ If Claude or a tool refuses a security check, report it as not done. Do not reph
 - the first and last day of the test
 - what is off limits, and where to find the test accounts
 
-Show the finished file and ask whether the user is authorized to have these addresses tested. Then ask them to set Claude Code to ask before each command, because a hostile page could try to steer the agent. Begin the test only after an explicit yes, in this conversation, to the scope and to being asked before each command.
+Show the finished file and ask whether the user is authorized to have these addresses tested. Then ask them to switch this session to manual approval, so that every step of the test waits for their yes, because a hostile page could try to steer the agent. Begin the test only after an explicit yes, in this conversation, to the scope and to manual approval.
 
 ## 4. Report
 

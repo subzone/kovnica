@@ -5,7 +5,7 @@ description: What has run, on what, and what is still unproven in Kovnica.
 
 # What has been tested
 
-This page describes Kovnica 0.3.6, as of December 26, 2026. The runs used versions up to 0.3.1, and the later ones changed the icon, this documentation, the folder layout and the wording of some instructions.
+This page describes Kovnica 0.3.7, as of December 26, 2026. The runs used versions up to 0.3.1, and the later ones changed the icon, this documentation, the folder layout and the wording of some instructions.
 
 All runs used one small sample app on one Mac, in Claude Code, in auto mode. Another Claude session gave the answers and approvals of a test user. Most steps ran once or a few times. No independent user has tried Kovnica yet.
 
@@ -26,7 +26,7 @@ The runs also found faults in Kovnica. For example, its first pipeline ran no te
 - The [security test](safety.md#security-test)
 - A deployment to a real cloud account
 - Recovery after a failed test, including the move to Opus
-- The plainer wording of 0.3.6, which replaces exact Git commands with descriptions
+- The plainer wording since 0.3.6, which replaces exact Git commands with descriptions
 - The newest changes to tickets: pages before tickets, and finished tasks that have no pull request
 - Any board other than Jira, or any wiki other than Confluence
 - Any code host or CI other than GitHub and GitHub Actions
