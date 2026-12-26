@@ -2,7 +2,7 @@
 
 ## 0.3.2
 
-- New listing icon, a coin stamped with a code tag.
+- New listing icon, a coin stamped with a K and a cursor.
 
 ## 0.3.1
 
