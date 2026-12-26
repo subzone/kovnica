@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5
+
+- The plugin has its own `plugin/` folder, so an installation no longer includes the documentation site and the release checks. The skills and agents are unchanged.
+
 ## 0.3.4
 
 - The documentation link opens the [documentation site](https://subzone.github.io/kovnica/).
