@@ -1,0 +1,19 @@
+- title: Start
+  pages:
+    - { title: Overview, url: / }
+    - { title: Install and set up, url: /setup.html }
+    - { title: Your first change, url: /first-change.html }
+- title: Reference
+  pages:
+    - { title: Commands, url: /commands.html }
+    - { title: Agents, url: /agents.html }
+    - { title: Files it writes, url: /files.html }
+- title: Run it safely
+  pages:
+    - { title: Approvals and safety, url: /safety.html }
+    - { title: Well-Architected, url: /well-architected.html }
+    - { title: Models and cost, url: /cost.html }
+- title: Help
+  pages:
+    - { title: Troubleshooting, url: /troubleshooting.html }
+    - { title: What has been tested, url: /tested.html }

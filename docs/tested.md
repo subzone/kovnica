@@ -1,0 +1,37 @@
+---
+title: What has been tested
+description: What has run, on what, and what is still unproven in Kovnica.
+---
+
+# What has been tested
+
+This page describes Kovnica 0.3.3, as of December 26, 2026. The runs used versions up to 0.3.1, and the later ones changed only the icon and this documentation.
+
+All runs used one small sample app on one Mac, in Claude Code, in auto mode. Another Claude session gave the answers and approvals of a test user. Most steps ran once or a few times. No independent user has tried Kovnica yet.
+
+## Has run
+
+| Step | What ran |
+| --- | --- |
+| Setup, intent, design | One request, from questions to an approved plan. Starting from a Jira ticket was tried up to the first question |
+| Build | Tasks through code, tests, review and a pull request on GitHub, including a pipeline that Kovnica wrote |
+| Tickets | A real Jira project and Confluence space: one epic, seven tickets, three pages. A second run made no duplicates, and a changed task reached its ticket and page |
+| Release | Dev, QA and production in pretend environments on the same Mac |
+| Verify | Scans, manual QA and a fix. It rated a crash as high and blocked the release until the fix was verified |
+
+The runs also found faults in Kovnica. For example, its first pipeline ran no tests or scans before a merge, and an agent rewrote text that it should have copied. The instructions were changed for these. Several of those changes have not been run again.
+
+## Has not run
+
+- The [security test](safety.md#security-test)
+- A deployment to a real cloud account
+- Recovery after a failed test, including the move to Opus
+- The newest changes to tickets: pages before tickets, and finished tasks that have no pull request
+- Any board other than Jira, or any wiki other than Confluence
+- Any code host or CI other than GitHub and GitHub Actions
+- Claude apps other than Claude Code. Not every app loads a plugin's agents
+- A large repository, or several people working at the same time
+
+## What the automated checks cover
+
+Every pull request runs Anthropic's plugin validator with its directory rules, and Kovnica's own release rules. These check the form of the plugin. They do not check how well the agents work.

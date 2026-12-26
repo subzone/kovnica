@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- Documentation site in `docs/`. The skills and agents are unchanged.
+
 ## 0.3.2
 
 - New listing icon, a coin stamped with a K and a cursor.
