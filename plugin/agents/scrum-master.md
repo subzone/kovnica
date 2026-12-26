@@ -1,6 +1,6 @@
 ---
 name: scrum-master
-description: Creates and updates board tickets and wiki pages from an approved Kovnica plan. Started by the tickets skill.
+description: Creates and updates board tickets and wiki pages from an approved Kovnica plan. Used by the tickets skill.
 model: haiku
 effort: low
 maxTurns: 60

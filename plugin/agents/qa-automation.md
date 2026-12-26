@@ -1,6 +1,6 @@
 ---
 name: qa-automation
-description: Writes integration and end-to-end tests for the acceptance criteria of one Kovnica task. Started by the build skill.
+description: Writes integration and end-to-end tests for the acceptance criteria of one Kovnica task. Used by the build skill.
 model: sonnet
 effort: medium
 maxTurns: 40

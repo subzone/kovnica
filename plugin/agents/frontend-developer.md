@@ -1,6 +1,6 @@
 ---
 name: frontend-developer
-description: Implements one interface task from an approved Kovnica plan, with component tests. Started by the build skill.
+description: Implements one interface task from an approved Kovnica plan, with component tests. Used by the build skill.
 model: sonnet
 effort: medium
 maxTurns: 60

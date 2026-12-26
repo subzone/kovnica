@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: Writes a product requirements document from a finished Kovnica brief. Started by the intent skill.
+description: Writes a product requirements document from a finished Kovnica brief. Used by the intent skill.
 model: sonnet
 effort: medium
 maxTurns: 15

@@ -1,6 +1,6 @@
 ---
 name: security-engineer
-description: Triages scan results and checks the planned threat mitigations for one Kovnica work item. Started by the verify skill.
+description: Triages scan results and checks the planned threat mitigations for one Kovnica work item. Used by the verify skill.
 model: opus
 effort: medium
 maxTurns: 30

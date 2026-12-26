@@ -1,6 +1,6 @@
 ---
 name: manual-qa
-description: Explores a running test environment the way a careful tester would, against the criteria of one Kovnica work item. Started by the verify skill.
+description: Explores a running test environment the way a careful tester would, against the criteria of one Kovnica work item. Used by the verify skill.
 model: sonnet
 effort: medium
 maxTurns: 60
