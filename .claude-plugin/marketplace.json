@@ -1,0 +1,12 @@
+{
+  "name": "kovnica-marketplace",
+  "owner": { "name": "Milenko Mitrovic" },
+  "metadata": { "description": "Released versions of the Kovnica plugin." },
+  "plugins": [
+    {
+      "name": "kovnica",
+      "description": "A team of Claude agents that takes an intent from your board to production.",
+      "source": { "source": "github", "repo": "subzone/kovnica", "ref": "release" }
+    }
+  ]
+}

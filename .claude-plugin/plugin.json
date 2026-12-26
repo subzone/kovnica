@@ -1,0 +1,11 @@
+{
+  "name": "kovnica",
+  "displayName": "Kovnica",
+  "version": "0.1.0",
+  "description": "A team of Claude agents that takes an intent from your board to production, with Well-Architected gates and a token budget.",
+  "author": { "name": "Milenko Mitrovic", "url": "https://github.com/subzone" },
+  "homepage": "https://github.com/subzone/kovnica",
+  "repository": "https://github.com/subzone/kovnica",
+  "license": "MIT",
+  "keywords": ["sdlc", "agents", "jira", "well-architected", "devsecops"]
+}
