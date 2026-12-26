@@ -33,8 +33,8 @@ Skip the UX designer when `ui.md` already covers the screen. Say which agents yo
 ## 3. Build and test
 
 1. Start the developer for the task's role, `kovnica:backend-developer`, `kovnica:frontend-developer` or `kovnica:devops-engineer`. Give it the task ID and the paths of `prd.md`, `plan.md`, the relevant decisions and `ui.md` if it exists.
-2. When the developer has finished, start `kovnica:qa-automation` with the same task ID, its criteria and the list of files the developer changed.
-3. When the tests are written, start `kovnica:runner` with the project's own test, lint and build commands. Take them from the repository. If you cannot find them, ask the user.
+2. If the team from step 2 includes QA automation, wait until the developer has finished. Then start `kovnica:qa-automation` with the same task ID, its criteria and the list of files the developer changed.
+3. When the code and its tests are written, start `kovnica:runner` with the project's own test, lint and build commands. Take them from the repository. If you cannot find them, ask the user.
 4. Send failures to the developer who owns the code, then run only what failed again. When everything passes, run the full set once.
 
 Count the attempts at each failing check:

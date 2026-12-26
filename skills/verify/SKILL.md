@@ -19,6 +19,8 @@ You coordinate in the main conversation. Give the agents paths and addresses, an
 
 ## 2. Collect evidence
 
+Local scans and the security engineer read the files in this checkout, so these must match the deployed commit. Check that `git diff --stat <commit> -- . ':!docs/kovnica'` prints nothing and that `git status` shows no other untracked source files. If they differ, ask the user whether to switch to that commit for the checks, and switch back afterwards. If they decline, leave these two checks out and report them as not done.
+
 Start only the checks this change needs, and say which ones you skip and why.
 
 | Check | Agent | When |
