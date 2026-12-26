@@ -13,7 +13,7 @@ One run handles one task. You coordinate in the main conversation. The agents do
 ## 1. Choose the task
 
 1. Read `docs/kovnica/<name>/status.md`. If it has no `Design: approved` line, stop and say that `/kovnica:design` comes first.
-2. Take the task the user named, or the first one in `plan.md` that is not done and whose dependencies are done. A task counts as done when `log.md` shows it merged. Check open pull requests with the code host before you decide.
+2. Take the task the user named, or the first one in `plan.md` that is not done and whose dependencies are done. The code host decides what is done, not `log.md`: a task is done when the pull request from its branch `kovnica/<name>-<task ID>` is merged, and in review while that pull request is open. Never pick a task that is in review. If you cannot reach the code host, or a pull request was closed without merging, ask the user. When `log.md` is behind, correct its earlier rows as part of this task's change.
 3. Stop if the working tree has uncommitted changes, and ask the user what to do with them.
 4. Create the branch `kovnica/<name>-<task ID>` from the updated default branch.
 
