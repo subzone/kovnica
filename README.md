@@ -12,7 +12,7 @@ Kovnica is a plugin for Claude that will take a described intent from your board
 | `/kovnica:intent` | Asks clarifying questions one at a time, then writes the requirements | You approve the scope |
 | `/kovnica:design` | Writes architecture decisions, a Well-Architected review and a delivery plan | You approve the design |
 | `/kovnica:tickets` | Creates an epic, tickets and wiki pages on your board | You confirm before anything is created |
-| `/kovnica:build` | Takes one task through code, tests and an independent review, then opens a pull request | You approve the push, and you merge |
+| `/kovnica:build` | Takes one task through code, tests and an independent review, then opens a pull request that also holds the documents of the earlier stages | You approve the push, and you merge |
 
 Each agent runs on the cheapest model expected to suit its job: Haiku for tickets and test runs, Sonnet for requirements, design, code and tests, and Opus for architecture and code review. A developer moves up to Opus only after two failed fixes. If your settings limit the models with `availableModels`, include Haiku, Sonnet and Opus. Otherwise Claude Code runs the agents on another model, and the token savings are lost.
 

@@ -8,13 +8,13 @@ disable-model-invocation: true
 
 Request: $ARGUMENTS
 
-One run handles one task. You coordinate in the main conversation. The agents do the work and hand it over through files, so give them paths and never paste documents.
+One run handles one task. You coordinate in the main conversation. The agents do the work and hand it over through files, so give them paths and never paste documents. When you need something from the user, ask one question, wait for the answer, then ask the next.
 
 ## 1. Choose the task
 
 1. Read `docs/kovnica/<name>/status.md`. If it has no `Design: approved` line, stop and say that `/kovnica:design` comes first.
 2. Take the task the user named, or the first one in `plan.md` that is not done and whose dependencies are done. The code host decides what is done, not `log.md`: a task is done when the pull request from its branch `kovnica/<name>-<task ID>` is merged, and in review while that pull request is open. Never pick a task that is in review. If you cannot reach the code host, or a pull request was closed without merging, ask the user. When `log.md` is behind, correct its earlier rows as part of this task's change.
-3. Stop if the working tree has uncommitted changes, and ask the user what to do with them.
+3. Uncommitted files in `docs/kovnica/<name>/` come from the earlier stages. Keep them, and include them in this task's change. If anything else is uncommitted, stop and ask the user what to do with it.
 4. Create the branch `kovnica/<name>-<task ID>` from the updated default branch.
 
 ## 2. Size the team
@@ -45,14 +45,14 @@ Never delete, skip or weaken a test to make it pass.
 
 ## 4. Review
 
-1. Run `git add --intent-to-add` on the new files of this task, so that the diff includes them. Then write the diff against the default branch to `docs/kovnica/<name>/.review.diff`. Never commit that file.
+1. Run `git add --intent-to-add` on the new files of this task, so that the diff includes them. Then write the diff against the default branch with `git diff --output=docs/kovnica/<name>/.review.diff <default branch>`, so that nothing shortens it on the way. Never commit that file.
 2. Start `kovnica:code-reviewer` with the path of the diff, the task ID, `prd.md` and the decisions. It has not seen the developers' reasoning, so do not summarize it.
 3. Send blocking findings to the developer, run the affected checks again, and return the new diff to the reviewer. Allow two rounds, then take what is left to the user.
 4. Delete the diff file.
 
 ## 5. Open the pull request
 
-1. Add a row to `docs/kovnica/<name>/log.md`, using the format below. Include the token count only if this session shows one.
+1. Add a row to `docs/kovnica/<name>/log.md`, using the format below. Include the token count only if this session shows one. Name a model only if this session shows that the agent ran on it. Otherwise write "planned:" before the model from the agent's definition.
 2. Show the user the changed files, the test result, the review result and any finding left open. Ask whether to push the branch and open the pull request.
 3. After a yes, stage the files of this task by name, never with `git add -A` or `git add .`. Check with `git status` that `.review.diff` is not staged. Then commit, push and open it with the code host's tool, such as `gh`. Follow the repository's pull request template. Without one, use the one below. Link the ticket.
 4. If a board tool is available, offer to move the ticket to review.

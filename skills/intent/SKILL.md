@@ -45,6 +45,6 @@ Only after the brief is saved, start the `kovnica:product-manager` agent and giv
 Show the user the problem, scope, acceptance criteria, assumptions and budget in a few lines, with the path of the file. Ask whether they approve the scope.
 
 - **Approved:** create `status.md` beside the brief with the line `Scope: approved by <name>, <date>`. Say that `/kovnica:design <name>` is next.
-- **Changes wanted:** update the brief, send the changes to the agent, and ask again.
+- **Changes wanted:** update the brief, send the changes to the agent, and ask again. This also applies to a small change that comes with an approval. Never edit `prd.md` yourself, so that the criteria stay consistent.
 
 Only an explicit yes from the user in this conversation counts. Never record an approval for them.

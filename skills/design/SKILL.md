@@ -15,4 +15,4 @@ If no name was given, list the folders in `docs/kovnica` whose scope is approved
 4. Check the result yourself: every acceptance criterion appears in at least one task, and no task depends on itself through others. Send gaps back once.
 5. Show the user each decision in one line, the high risks, the number of tasks and the estimated cloud cost. Ask whether they approve the design.
 
-When the user approves, add `Design: approved by <name>, <date>` to `status.md` and say that `/kovnica:tickets <name>` is next. Only an explicit yes from the user in this conversation counts.
+When the user approves, add `Design: approved by <name>, <date>` to `status.md` and say what comes next: `/kovnica:tickets <name>` if a board tool is available, or `/kovnica:build <name>` to start without a board. Only an explicit yes from the user in this conversation counts.
