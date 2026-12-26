@@ -45,8 +45,8 @@ Never delete, skip or weaken a test to make it pass.
 
 ## 4. Review
 
-1. Run `git add --intent-to-add` on the new files of this task, so that the diff includes them. Then write the diff against the default branch with `git diff --output=docs/kovnica/<name>/.review.diff <default branch>`, so that nothing shortens it on the way. Never commit that file.
-2. Start `kovnica:code-reviewer` with the path of the diff, the task ID, `prd.md` and the decisions. It has not seen the developers' reasoning, so do not summarize it.
+1. Run `git add --intent-to-add` on the new files of this task, so that the diff includes them. Then write the diff against the default branch with `git diff --output=docs/kovnica/<name>/.review.diff <default branch>`. Hooks on the user's machine can shorten the output, so check the file before you use it: every changed file needs its own `diff --git` line and its changed lines, not a summary. If anything is missing, write the diff again before the review. Never commit that file.
+2. Start `kovnica:code-reviewer` with the path of the diff, the task ID, `prd.md`, the decisions and the criteria that QA automation left to the review. It has not seen the developers' reasoning, so do not summarize it.
 3. Send blocking findings to the developer, run the affected checks again, and return the new diff to the reviewer. Allow two rounds, then take what is left to the user.
 4. Delete the diff file.
 

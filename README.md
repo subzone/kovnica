@@ -16,6 +16,8 @@ Kovnica is a plugin for Claude that will take a described intent from your board
 
 Each agent runs on the cheapest model expected to suit its job: Haiku for tickets and test runs, Sonnet for requirements, design, code and tests, and Opus for architecture and code review. A developer moves up to Opus only after two failed fixes. If your settings limit the models with `availableModels`, include Haiku, Sonnet and Opus. Otherwise Claude Code runs the agents on another model, and the token savings are lost.
 
+Your main conversation uses the model you choose, and it can cost more than the agents. In our first test, a build with the main conversation on Sonnet completed every step for less than half the main conversation's cost on Opus. That is one run of each on different tasks, so treat it as a starting point. Run `/model sonnet` before `/kovnica:build` to try it.
+
 ## Install
 
 Once this repository is public and has a release, run this in Claude Code 2.1.275 or later:
