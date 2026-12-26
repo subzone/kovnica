@@ -34,17 +34,17 @@ Skip what does not apply. A small fix may need one question or none. Stop as soo
 
 ## 3. Write the brief
 
-Choose a short name in lowercase with hyphens. Write `docs/kovnica/<name>/brief.md` with the intent in the user's words, each question with its answer, and the assumptions.
+Choose a short name in lowercase with hyphens. Write `docs/kovnica/<name>/brief.md` with the intent in the user's words, each question with its answer, and the assumptions. Check that the file is there before you go on. If it could not be saved, tell the user why and stop, because the next step reads it.
 
 ## 4. Get the requirements written
 
-Start the `kovnica:product-manager` agent. Give it the path of the brief and the template `${CLAUDE_SKILL_DIR}/templates/prd.md`. It writes `prd.md` beside the brief.
+Only after the brief is saved, start the `kovnica:product-manager` agent and give it the path of the brief. It writes `prd.md` beside the brief.
 
 ## 5. Scope gate
 
 Show the user the problem, scope, acceptance criteria, assumptions and budget in a few lines, with the path of the file. Ask whether they approve the scope.
 
 - **Approved:** create `status.md` beside the brief with the line `Scope: approved by <name>, <date>`. Say that `/kovnica:design <name>` is next.
-- **Changes wanted:** update the brief, send the changes to the agent, and ask again.
+- **Changes wanted:** update the brief, send the changes to the agent, and ask again. This also applies to a small change that comes with an approval. Never edit `prd.md` yourself, so that the criteria stay consistent.
 
 Only an explicit yes from the user in this conversation counts. Never record an approval for them.

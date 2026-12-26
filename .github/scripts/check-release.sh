@@ -14,6 +14,12 @@ if [[ $# -gt 0 ]] && released=$(git show "$1:.claude-plugin/plugin.json" 2>/dev/
   [[ $version != "$released" && $highest == "$version" ]] || err "version $version is not higher than released $released"
 fi
 
+icon=$(jq -r '.icon // empty' .claude-plugin/plugin.json)
+[[ -n $icon && -f $icon ]] || err "plugin.json has no icon, or the file is missing"
+for key in documentationUrl supportUrl privacyPolicyUrl; do
+  jq -e --arg key "$key" '.[$key] // "" | startswith("https://")' .claude-plugin/plugin.json >/dev/null || err "plugin.json needs an https $key"
+done
+
 [[ $(git ls-files | wc -l) -le 512 ]] || err "more than 512 files"
 [[ -z $(git ls-files -- 'bin/*') ]] || err "bin/ stops installs on claude.ai and Cowork"
 [[ -z $(git ls-files -s | awk '$1 == "120000" || $1 == "160000"') ]] || err "symbolic links or submodules found"

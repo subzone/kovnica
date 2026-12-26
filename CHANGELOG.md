@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.1
+
+- Tickets are linked to the tickets they depend on, to their source and to their pages.
+- Tickets and pages are checked against the files, and merged tasks move to done after approval.
+- The epic and page addresses are kept with the work.
+- Listing icon and links, a troubleshooting section and a fuller privacy statement.
+
+## 0.3.0
+
+- Verify skill, with scan triage, manual QA, synthetic users and scoped security testing.
+- Release skill, through dev and QA to a production release that the user starts.
+- DevOps engineer, security engineer, manual QA, synthetic user and penetration tester agents.
+- Build takes pipeline and infrastructure tasks.
+
+## 0.2.0
+
+- Build skill, from one task to a reviewed pull request.
+- UX designer, backend developer, frontend developer, QA automation, runner and code reviewer agents.
+
 ## 0.1.0
 
 - Setup, intent, design and tickets skills.
