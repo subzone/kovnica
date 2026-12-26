@@ -4,7 +4,7 @@ description: Check which board, code host, CI and cloud tools this project can u
 
 # Set up Kovnica
 
-Find out what the user already has, then propose only what is missing. Do not install, connect or change anything yourself.
+Find out what the user already has, then propose only what is missing. Do not add, connect or change anything yourself.
 
 1. Look at the tools available in this session. Note any for a board or wiki (such as Jira, Confluence or Linear), a code host, a browser, and a cloud provider.
 2. Look at the repository. Note its remote host, its CI configuration, and its infrastructure code. Run one simple command at a time, because combined commands are blocked more often. If a check is blocked, say that you could not check it.

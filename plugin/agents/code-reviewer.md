@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews the diff of one Kovnica task against its criteria and decisions, independently of its author. Started by the build skill.
+description: Reviews the diff of one Kovnica task against its criteria and decisions, independently of its author. Used by the build skill.
 model: opus
 effort: medium
 maxTurns: 25

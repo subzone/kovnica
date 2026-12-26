@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6
+
+- Plainer wording in the README, skills and agents, without shell commands and settings names, as the plugin directory asks. The steps and safety rules are the same.
+- Installation steps are on the documentation site only.
+
 ## 0.3.5
 
 - The plugin has its own `plugin/` folder, so an installation no longer includes the documentation site and the release checks. The skills and agents are unchanged.

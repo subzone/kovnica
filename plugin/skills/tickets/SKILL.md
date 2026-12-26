@@ -19,7 +19,7 @@ Work name: $ARGUMENTS
    - a move to the board's done status for each task whose pull request is merged, as the code host shows it. If a task has no pull request but its work log or the default branch suggests that it is finished, list it separately with what you found, and ask whether to move it too.
 
    Continue only after a yes.
-5. Start the `kovnica:scrum-master` agent with the paths, the project, the space, the site ID that the board tools use, and the approved list, including the links and the status changes. Do not narrow the list.
+5. Give the `kovnica:scrum-master` agent the paths, the project, the space, the site ID that the board tools use, and the approved list, including the links and the status changes. Do not narrow the list.
 6. Check the result against the files. Read each ticket and page once, and look for shortened text, changed characters or facts, missing links and wrong statuses. Send all differences back to the agent in one message, then check those items again. Report what is still wrong instead of calling it done.
 7. Write the key of the epic and the addresses of the pages in `status.md`, so that the next run finds them without a search.
 8. Report the links it created, and anything that failed. Tickets that already have a key in `plan.md` are updated, never created twice.

@@ -1,6 +1,6 @@
 ---
 name: backend-developer
-description: Implements one backend, data or configuration task from an approved Kovnica plan, with unit tests. Started by the build skill.
+description: Implements one backend, data or configuration task from an approved Kovnica plan, with unit tests. Used by the build skill.
 model: sonnet
 effort: medium
 maxTurns: 60

@@ -1,6 +1,6 @@
 ---
 name: synthetic-user
-description: Plays one persona who tries to reach a goal in a test environment of a Kovnica work item. Started by the verify skill.
+description: Plays one persona who tries to reach a goal in a test environment of a Kovnica work item. Used by the verify skill.
 model: haiku
 effort: low
 maxTurns: 30
