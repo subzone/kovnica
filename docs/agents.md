@@ -56,4 +56,4 @@ These are instructions in the agent files, not technical blocks:
 - Manual QA and synthetic users work only at the address they were given, with test accounts and invented data.
 - A synthetic user is a simulation. Its report is not research with real users.
 
-The full instructions are in the [`agents` folder](https://github.com/subzone/kovnica/tree/release/agents). They are short, and worth reading before you trust them.
+The full instructions are in the [`agents` folder](https://github.com/subzone/kovnica/tree/release/plugin/agents). They are short, and worth reading before you trust them.

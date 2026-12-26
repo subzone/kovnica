@@ -20,7 +20,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install --global @anthropic-ai/claude-code@2.1.358
-      - run: claude plugin validate . --profile directory --strict
+      - run: claude plugin validate plugin --profile directory --strict
+      - run: claude plugin validate . --strict
       - name: Release rules
         env:
           BASE: ${{ github.base_ref }}

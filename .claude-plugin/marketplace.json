@@ -6,7 +6,7 @@
     {
       "name": "kovnica",
       "description": "A team of Claude agents that takes an intent from your board to production.",
-      "source": { "source": "github", "repo": "subzone/kovnica", "ref": "release" }
+      "source": { "source": "git-subdir", "url": "https://github.com/subzone/kovnica.git", "path": "plugin", "ref": "release" }
     }
   ]
 }
