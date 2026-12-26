@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- The documentation link opens the [documentation site](https://subzone.github.io/kovnica/).
+
 ## 0.3.3
 
 - Documentation site in `docs/`. The skills and agents are unchanged.
