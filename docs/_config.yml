@@ -1,0 +1,9 @@
+title: Kovnica
+description: Documentation for Kovnica, a Claude Code plugin that takes an intent from your board to production with a team of agents.
+repository: subzone/kovnica
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
