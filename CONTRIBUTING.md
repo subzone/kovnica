@@ -1,11 +1,13 @@
 # Contributing and releasing
 
-Work happens on `main`. The `release` branch holds only what users get, and the Claude directory follows it.
+Work happens on `main`. The Claude directory and Kovnica's own marketplace follow the `release` branch.
+
+Users get only the `plugin/` folder. The directory accepts nothing but Markdown, JSON, YAML, text and images there, so scripts, workflows and the documentation site stay outside it.
 
 ## Release
 
-1. On `main`, raise `version` in `.claude-plugin/plugin.json` and add the same version to `CHANGELOG.md`.
-2. If the plugin runs, reads or sends anything new, update that section of `README.md` in the same change.
+1. On `main`, raise `version` in `plugin/.claude-plugin/plugin.json` and add the same version to `CHANGELOG.md`.
+2. If the plugin runs, reads or sends anything new, update that section of `plugin/README.md` in the same change.
 3. Open a pull request from `main` to `release`. The checks must pass.
 4. Merge it. The directory scans the new commit and publishes it according to the listing's settings.
 
@@ -13,9 +15,9 @@ Never push directly to `release`. To undo a release, revert it on `main` and shi
 
 ## Rules the checks enforce
 
-- No `bin/` folder, archives, compiled files, symbolic links, submodules or Git LFS.
-- No package launchers or package installs inside the plugin.
-- Non-image files stay under 256 KiB, and the plugin stays under 512 files.
+- The plugin folder holds only Markdown, JSON, PNG images and the license, 500 KiB of text at most. It has no `bin/` folder, symbolic links or submodules.
+- No package launchers, download-and-run commands, shebang lines or environment variables in the plugin's text.
+- No file is over 256 KiB.
 
 ## Documentation site
 

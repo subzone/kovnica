@@ -25,16 +25,7 @@ Both add the marketplace `kovnica-marketplace` and install the released version.
 
 To confirm it, type `/kovnica` in a session. The seven commands should appear.
 
-### Try it without installing
-
-Clone the repository and load it for one session:
-
-```bash
-git clone https://github.com/subzone/kovnica.git
-claude --plugin-dir ./kovnica
-```
-
-This runs the `main` branch, which can be ahead of the released version.
+To try the unreleased `main` branch for one session, start Claude Code with the `--plugin-dir` option and the path of the `plugin` folder in your copy of the repository.
 
 ## 2. Connect a board and a wiki (optional)
 
@@ -46,11 +37,7 @@ Without a board, skip `/kovnica:tickets`. Every other step works from files in y
 
 ## 3. Sign in to your code host
 
-`/kovnica:build` and `/kovnica:release` use your own sign-in. For GitHub, check it in your shell:
-
-```bash
-gh auth status
-```
+`/kovnica:build` and `/kovnica:release` use your own sign-in. For GitHub, sign in with the [GitHub CLI](https://cli.github.com/manual/gh_auth_login) first.
 
 ## 4. Check your model settings
 
