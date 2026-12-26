@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- New listing icon, a coin stamped with a code tag.
+
 ## 0.3.1
 
 - Tickets are linked to the tickets they depend on, to their source and to their pages.
