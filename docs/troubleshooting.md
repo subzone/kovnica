@@ -7,7 +7,7 @@ description: Common problems with Kovnica, their cause and what to do.
 
 ## The install fails
 
-Open the [repository](https://github.com/subzone/kovnica). If you see "404", it is private and you have no access. Otherwise check your version with `claude --version`. The one-line install needs 2.1.275 or later in a session, and 2.1.292 or later from the shell. For other messages, see [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting).
+Check your version with `claude --version`. The one-line install needs 2.1.275 or later in a session, and 2.1.292 or later from the shell. For other messages, see [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting).
 
 ## The commands don't appear
 

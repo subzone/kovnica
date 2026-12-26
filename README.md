@@ -22,9 +22,13 @@ Kovnica is tested in Claude Code only. Its agents do most of the work, and not e
 
 Your main conversation uses the model you choose, and it can cost more than the agents. In our first test, a build with the main conversation on Sonnet completed every step for less than half the main conversation's cost on Opus. That is one run of each on different tasks, so treat it as a starting point. Run `/model sonnet` before `/kovnica:build` to try it.
 
+## Documentation
+
+The [documentation site](https://subzone.github.io/kovnica/) covers setup, a first change, every command and agent, safety and what has been tested.
+
 ## Install
 
-Once this repository is public and has a release, run this in Claude Code 2.1.275 or later:
+Run this in Claude Code 2.1.275 or later:
 
 `/plugin install kovnica --marketplace subzone/kovnica`
 
