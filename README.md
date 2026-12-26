@@ -2,7 +2,7 @@
 
 Kovnica is a plugin for Claude that will take a described intent from your board to production with a team of specialist agents. You approve the scope, the design, the merge and the release. The name is Serbian for a mint, the place where metal is struck into something you can use.
 
-**Status:** early development. The path from an intent to production is written. The part up to a reviewed local change has run on a small sample app. Tickets, verification and releases have not run on a real project yet.
+**Status:** early development. The path from an intent to production is written. Every step except tickets and the security test has run on a small sample app with pretend environments. It has not run on a real project or cloud account yet.
 
 ## What works today
 
@@ -31,7 +31,8 @@ Once this repository is public and has a release, run this in Claude Code 2.1.27
 - It reads your repository and lists the tools available in your session.
 - It writes documents under `docs/kovnica/` in your repository. `/kovnica:build` also changes code and tests on a new branch.
 - `/kovnica:build` runs your project's own test, lint and build commands. After you approve, it pushes the branch and opens a pull request with your code host's tool, such as `gh`. It never merges.
-- `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. It never starts or approves a production deployment.
+- `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. The skill tells Claude never to start or approve a production deployment. That is an instruction, not a lock: Claude Code works with your own code host sign-in. Add a deny rule for your production workflow to Claude Code's permissions, such as `Bash(gh workflow run deploy-production*)`, and protect the workflow on the code host.
+- `/kovnica:release` and `/kovnica:verify` offer to save their records with a pull request.
 - `/kovnica:verify` runs the scan commands your repository has, and sends requests to the test environment you name. It installs no scanner.
 - The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. The agent sends them with shell commands, so run this test in a permission mode that asks before each command. It has no exploit code, guesses no passwords and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
 - Test output may go to a temporary file.
