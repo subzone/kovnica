@@ -15,7 +15,7 @@ You coordinate in the main conversation. Give the agents paths and addresses, an
 1. Read `docs/kovnica/<name>/status.md`. If it has no `Design: approved` line, stop and say that `/kovnica:design` comes first.
 2. Read the environments in `docs/kovnica/config.md`. If the file or the list is missing, ask for each environment's name, address and whether it is production, and save the answers there. Use QA unless the user names another.
 3. Never verify against production. If you cannot tell whether an address is production, ask, and wait for the answer.
-4. Find the commit that runs there, from the deployment record on the code host or a version address of the application. If you cannot, ask the user. A local run is useful for finding faults, but it does not count as verified.
+4. Find the commit that runs there, from the deployment record on the code host, a version address of the application or a successful row in `releases.md`. Without one of these, or for a local run, you can still look for faults, but the verification gate stays closed. Say so now, and that `/kovnica:release <name> qa` opens it.
 
 ## 2. Collect evidence
 
@@ -51,11 +51,11 @@ Show the finished file and ask whether the user is authorized to have these addr
 1. Merge duplicate findings into `docs/kovnica/<name>/verification.md`, using the format below. Record what was not checked as clearly as what was.
 2. Show the user the findings by severity, and what was not checked.
 3. For each finding to fix, propose a task with a role and criteria. After a yes, add the tasks to `plan.md`. `/kovnica:build <name>` then takes them.
-4. After the fixes reach the environment, repeat only the checks they affect.
+4. After the fixes reach the environment, repeat only the checks they affect. The fixes are a new commit, so it needs its own gate and its own `Verified:` line. Results that you carry over keep the commit they were made on.
 
 ## 5. Verification gate
 
-Ask whether the user accepts the result. A critical or high finding blocks the gate until it is fixed, or until the user accepts that finding by its ID and gives a reason. Write the reason in `verification.md`.
+The gate is open only when a record from step 1.4 shows that this commit was deployed to the environment. Then ask whether the user accepts the result. A critical or high finding blocks the gate until it is fixed, or until the user accepts that finding by its ID and gives a reason. Write the reason in `verification.md`.
 
 After an explicit yes, add `Verified: commit <full commit ID> in <environment>, accepted by <name>, <date>` to `status.md`, and say that `/kovnica:release <name> production` is next. The line counts for that commit only.
 
