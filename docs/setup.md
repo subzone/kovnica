@@ -5,7 +5,7 @@ description: Install Kovnica in Claude Code, connect your tools and check your s
 
 # Install and set up
 
-> **Availability.** These commands need access to the [Kovnica repository](https://github.com/subzone/kovnica). If that page shows "404", the repository is still private and the install will fail. As of December 2026, Kovnica is not in Anthropic's plugin directory.
+> As of December 2026, Kovnica is not in Anthropic's plugin directory. It installs from its [own repository](https://github.com/subzone/kovnica).
 
 ## 1. Install the plugin
 
