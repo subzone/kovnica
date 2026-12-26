@@ -2,7 +2,7 @@
 
 Kovnica is a plugin for Claude that will take a described intent from your board to production with a team of specialist agents. You approve the scope, the design, the merge and the release. The name is Serbian for a mint, the place where metal is struck into something you can use.
 
-**Status:** early development. The path from an intent to production is written. Every step except tickets and the security test has run on a small sample app with pretend environments. It has not run on a real project or cloud account yet.
+**Status:** early development. The path from an intent to production is written. Every step except the security test has run on a small sample app with pretend environments. It has not run on a real project or cloud account yet.
 
 ## What works today
 
@@ -36,7 +36,7 @@ Once this repository is public and has a release, run this in Claude Code 2.1.27
 - `/kovnica:verify` runs the scan commands your repository has, and sends requests to the test environment you name. It installs no scanner.
 - The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. The agent sends them with shell commands, so run this test in a permission mode that asks before each command. It has no exploit code, guesses no passwords and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
 - Test output may go to a temporary file.
-- `/kovnica:tickets` creates and updates tickets and pages through the board and wiki tools you connected, after you confirm. It never deletes them.
+- `/kovnica:tickets` creates, links and updates tickets and pages, and moves the tickets of merged tasks to done, through the board and wiki tools you connected and after you confirm. It never deletes them.
 - The architect, DevOps and security agents may search the web and read public pages, such as cloud prices and security advisories.
 - It ships no hooks, no MCP servers and no executables, and it has no telemetry.
 

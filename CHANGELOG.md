@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Tickets are linked to the tickets they depend on, to their source and to their pages.
+- Tickets and pages are checked against the files, and merged tasks move to done after approval.
+- The epic and page addresses are kept with the work.
+
 ## 0.3.0
 
 - Verify skill, with scan triage, manual QA, synthetic users and scoped security testing.
