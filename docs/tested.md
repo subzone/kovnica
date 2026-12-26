@@ -5,7 +5,7 @@ description: What has run, on what, and what is still unproven in Kovnica.
 
 # What has been tested
 
-This page describes Kovnica 0.3.2, as of December 26, 2026. The runs used versions up to 0.3.1, and 0.3.2 changed only the icon.
+This page describes Kovnica 0.3.3, as of December 26, 2026. The runs used versions up to 0.3.1, and the later ones changed only the icon and this documentation.
 
 All runs used one small sample app on one Mac, in Claude Code, in auto mode. Another Claude session gave the answers and approvals of a test user. Most steps ran once or a few times. No independent user has tried Kovnica yet.
 
