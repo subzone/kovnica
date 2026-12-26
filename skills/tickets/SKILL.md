@@ -14,3 +14,4 @@ Work name: $ARGUMENTS
 4. Show the user what will be created: one epic, the tasks from `plan.md`, and one page each for the PRD, the decisions and the plan. Name the project and space. Continue only after a yes.
 5. Start the `kovnica:scrum-master` agent with the paths, the project and the space.
 6. Report the links it created, and anything that failed. Tickets that already have a key in `plan.md` are updated, never created twice.
+7. Say that `/kovnica:build <name>` takes the first task.
