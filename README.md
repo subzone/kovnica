@@ -33,7 +33,7 @@ Once this repository is public and has a release, run this in Claude Code 2.1.27
 - `/kovnica:build` runs your project's own test, lint and build commands. After you approve, it pushes the branch and opens a pull request with your code host's tool, such as `gh`. It never merges.
 - `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. It never starts or approves a production deployment.
 - `/kovnica:verify` runs the scan commands your repository has, and sends requests to the test environment you name. It installs no scanner.
-- The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. It has no exploit code, guesses no passwords and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
+- The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. The agent sends them with shell commands, so run this test in a permission mode that asks before each command. It has no exploit code, guesses no passwords and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
 - Test output may go to a temporary file.
 - `/kovnica:tickets` creates and updates tickets and pages through the board and wiki tools you connected, after you confirm. It never deletes them.
 - The architect, DevOps and security agents may search the web and read public pages, such as cloud prices and security advisories.
