@@ -1,6 +1,6 @@
 ---
 name: ux-designer
-description: Describes the flow, screens and states for one interface task from an approved Kovnica plan. Started by the build skill.
+description: Describes the flow, screens and states for one interface task from an approved Kovnica plan. Used by the build skill.
 model: sonnet
 effort: medium
 maxTurns: 20

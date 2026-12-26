@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: Writes the pipeline or infrastructure code for one DevOps task from an approved Kovnica plan. Started by the build skill.
+description: Writes the pipeline or infrastructure code for one DevOps task from an approved Kovnica plan. Used by the build skill.
 model: sonnet
 effort: medium
 maxTurns: 50

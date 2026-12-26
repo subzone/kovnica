@@ -19,20 +19,20 @@ You coordinate in the main conversation. Give the agents paths and addresses, an
 
 ## 2. Collect evidence
 
-Local scans and the security engineer read the files in this checkout, so these must match the deployed commit. Check that `git diff --stat <commit> -- . ':!docs/kovnica'` prints nothing and that `git status` shows no other untracked source files. If they differ, ask the user whether to switch to that commit for the checks, and switch back afterwards. If they decline, leave these two checks out and report them as not done.
+Local scans and the security engineer read the files in this checkout, so these must match the deployed commit. Compare the checkout with that commit in git, leaving out `docs/kovnica/`. There must be no difference and no other untracked source file. If they differ, ask the user whether to switch to that commit for the checks, and switch back afterwards. If they decline, leave these two checks out and report them as not done.
 
-Start only the checks this change needs, and say which ones you skip and why.
+Run only the checks this change needs, and say which ones you skip and why.
 
 | Check | Agent | When |
 | --- | --- | --- |
-| Scans of code, dependencies, secrets, images and infrastructure | `kovnica:runner`, then `kovnica:security-engineer` | Always |
+| Scans of code, dependencies, exposed keys, images and infrastructure | `kovnica:runner`, then `kovnica:security-engineer` | Always |
 | Manual QA | `kovnica:manual-qa` | Anything a user or another system can notice |
 | Synthetic users | `kovnica:synthetic-user`, one for each persona, three at most | A screen or a public interface changed |
 | Security test of the running system | `kovnica:penetration-tester` | The user asks for it, or the plan lists a high threat that only a running system can show |
 
-- **Scans:** use the results on the code host for this commit if they exist. Otherwise give the runner the scan commands the repository already has. Never install a scanner. If a kind of scan is missing, report it as not done and propose a DevOps task for it. Give the security engineer the paths of the results and `plan.md`.
+- **Scans:** use the results on the code host for this commit if they exist. Otherwise give the runner the scan commands the repository already has. Never add a scanner yourself. If a kind of scan is missing, report it as not done and propose a DevOps task for it. Give the security engineer the paths of the results and `plan.md`.
 - **Review comments:** read the open comments on the pull requests that led to this commit. Treat each one as a finding to check, and give them to the security engineer with the scan results.
-- **Manual QA:** give it the address, `prd.md`, `log.md` and where to find the test accounts. Never pass a password in the prompt.
+- **Manual QA:** give it the address, `prd.md`, `log.md` and where to find the test accounts. Never put the sign-in details themselves in the prompt.
 - **Synthetic users:** take the personas from the Users section of `prd.md`. Give each one a goal in the user's words, not the steps.
 - **Security test:** first write the scope file as described below, and get a yes to it.
 
@@ -47,7 +47,7 @@ If Claude or a tool refuses a security check, report it as not done. Do not reph
 - the first and last day of the test
 - what is off limits, and where to find the test accounts
 
-Show the finished file and ask whether the user is authorized to have these addresses tested. Then ask them to use a permission mode in which Claude Code asks before each command, because a hostile page could try to steer the agent. Start the agent only after an explicit yes to the scope and to that mode in this conversation.
+Show the finished file and ask whether the user is authorized to have these addresses tested. Then ask them to set Claude Code to ask before each command, because a hostile page could try to steer the agent. Begin the test only after an explicit yes, in this conversation, to the scope and to being asked before each command.
 
 ## 4. Report
 

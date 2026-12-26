@@ -32,22 +32,22 @@ Skip the UX designer when `ui.md` already covers the screen. Say which agents yo
 
 ## 3. Build and test
 
-1. Start the developer for the task's role, `kovnica:backend-developer`, `kovnica:frontend-developer` or `kovnica:devops-engineer`. Give it the task ID and the paths of `prd.md`, `plan.md`, the relevant decisions and `ui.md` if it exists.
-2. If the team from step 2 includes QA automation, wait until the developer has finished. Then start `kovnica:qa-automation` with the same task ID, its criteria and the list of files the developer changed.
-3. When the code and its tests are written, start `kovnica:runner` with the project's own test, lint and build commands. Take them from the repository. If you cannot find them, ask the user.
+1. Give the task to the developer for its role, `kovnica:backend-developer`, `kovnica:frontend-developer` or `kovnica:devops-engineer`. Pass the task ID and the paths of `prd.md`, `plan.md`, the relevant decisions and `ui.md` if it exists.
+2. If the team from step 2 includes QA automation, wait until the developer has finished. Then give `kovnica:qa-automation` the same task ID, its criteria and the list of files the developer changed.
+3. When the code and its tests are written, give `kovnica:runner` the project's own test, lint and build commands. Take them from the repository. If you cannot find them, ask the user.
 4. Send failures to the developer who owns the code, then run only what failed again. When everything passes, run the full set once.
 
 Count the attempts at each failing check:
 
-- After two failed fixes, start a new developer with `model: opus` and give it the failure and what was tried.
+- After two failed fixes, give the task to a fresh developer on the Opus model, with the failure and what was tried.
 - After a third failed fix, stop. Show the user the failure and the options.
 
 Never delete, skip or weaken a test to make it pass.
 
 ## 4. Review
 
-1. Run `git add --intent-to-add` on the new files of this task, so that the diff includes them. Then write the diff against the default branch with `git diff --output=docs/kovnica/<name>/.review.diff <default branch>`. Hooks on the user's machine can shorten the output, so check the file before you use it: every changed file needs its own `diff --git` line and its changed lines, not a summary. If anything is missing, write the diff again before the review. Never commit that file.
-2. Start `kovnica:code-reviewer` with the path of the diff, the task ID, `prd.md`, the decisions and the criteria that QA automation left to the review. It has not seen the developers' reasoning, so do not summarize it.
+1. Tell git about the new files of this task with its intent-to-add option, so that the diff includes them. Then compare with the default branch, and let git itself write the diff to `docs/kovnica/<name>/.review.diff` with its output option. Tools on the user's machine can shorten what git prints, so check the file before you use it: every changed file needs its own header and its changed lines, not a summary. If anything is missing, write the diff again before the review. Never commit that file.
+2. Give `kovnica:code-reviewer` the path of the diff, the task ID, `prd.md`, the decisions and the criteria that QA automation left to the review. It has not seen the developers' reasoning, so do not summarize it.
 3. Send blocking findings to the developer, run the affected checks again, and return the new diff to the reviewer. Allow two rounds, then take what is left to the user.
 4. Delete the diff file.
 
@@ -55,7 +55,7 @@ Never delete, skip or weaken a test to make it pass.
 
 1. Add a row to `docs/kovnica/<name>/log.md`, using the format below. Include the token count only if this session shows one. Name a model only if this session shows that the agent ran on it. Otherwise write "planned:" before the model from the agent's definition.
 2. Show the user the changed files, the test result, the review result and any finding left open. Ask whether to push the branch and open the pull request.
-3. After a yes, stage the files of this task by name, never with `git add -A` or `git add .`. Check with `git status` that `.review.diff` is not staged. Then commit, push and open it with the code host's tool, such as `gh`. Follow the repository's pull request template. Without one, use the one below. Link the ticket.
+3. After a yes, stage the files of this task by name, never all files at once. Check that `.review.diff` is not staged. Then commit, push and open it with the code host's own tool. Follow the repository's pull request template. Without one, use the one below. Link the ticket.
 4. If a board tool is available, offer to move the ticket to review.
 5. If no task is open, or the user leaves the open ones for later, say that `/kovnica:release <name> qa` comes after the merge.
 

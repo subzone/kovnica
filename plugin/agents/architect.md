@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Writes architecture decisions, a Well-Architected review and a delivery plan for an approved Kovnica scope. Started by the design skill.
+description: Writes architecture decisions, a Well-Architected review and a delivery plan for an approved Kovnica scope. Used by the design skill.
 model: opus
 effort: high
 maxTurns: 30

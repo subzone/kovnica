@@ -48,6 +48,15 @@ refuse "package launcher in the plugin" '\b(npx|bunx|uvx|pnpm dlx|yarn dlx|pipx 
 refuse "download command in the plugin" '\b(curl|wget|git clone)\b'
 refuse "shebang line in the plugin" '^#!'
 refuse "command that uses a sign-in on the user's machine" '\bgh auth\b'
+# The directory's text check matches words, so these are refused even in harmless sentences.
+refuse "install step in the plugin" '\b([Ii]nstall|[Ii]nstalls|[Ii]nstalled|[Ii]nstalling)\b'
+refuse "package manager in the plugin" '\b(npm|pnpm|yarn|pip|pipx|uv|brew|apt|cargo|gem)\b'
+refuse "shell command in the plugin" '`(git|gh|claude|cd|export|sudo|bash|sh|chmod|rm|docker|terraform|aws) |\b(Bash|Write|Edit)\('
+refuse "settings, credentials or agent file in the plugin" '(settings(\.local)?\.json|\.mcp\.json|\.claude/|~/\.|\.env\b|\.npmrc|\.netrc|CLAUDE\.md|AGENTS\.md)'
+refuse "Claude Code option or hook in the plugin" '(--[a-z]+[A-Z-][A-Za-z-]*|\bavailableModels\b|\bpermissionMode\b|\bpermission mode|\b[Hh]ooks?\b|\b(SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop)\b|`model: |`/model)'
+refuse "password in the plugin" '\b[Pp]asswords?\b'
+refuse "character code or window reference in the plugin" '(&#?[a-z0-9]+;|\bwindow\.[a-z]|\bdocument\.[a-z])'
+if git grep -nE 'https?://' -- "$dir/skills" "$dir/agents"; then err "web address in a skill or agent"; fi
 # $ARGUMENTS is the only variable that Claude Code fills in for a skill.
 if git grep -nE '\$\{?[A-Za-z_]' -- "$dir" ':!*.png' | grep -vE '\$ARGUMENTS$'; then err "variable in the plugin"; fi
 

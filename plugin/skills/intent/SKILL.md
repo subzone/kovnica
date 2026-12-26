@@ -38,7 +38,7 @@ Choose a short name in lowercase with hyphens. Write `docs/kovnica/<name>/brief.
 
 ## 4. Get the requirements written
 
-Only after the brief is saved, start the `kovnica:product-manager` agent and give it the path of the brief. It writes `prd.md` beside the brief.
+Only after the brief is saved, give the path of the brief to the `kovnica:product-manager` agent. It writes `prd.md` beside the brief.
 
 ## 5. Scope gate
 
