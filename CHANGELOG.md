@@ -5,6 +5,7 @@
 - Tickets are linked to the tickets they depend on, to their source and to their pages.
 - Tickets and pages are checked against the files, and merged tasks move to done after approval.
 - The epic and page addresses are kept with the work.
+- Listing icon and links, a troubleshooting section and a fuller privacy statement.
 
 ## 0.3.0
 
