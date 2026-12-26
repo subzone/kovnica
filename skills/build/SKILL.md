@@ -14,7 +14,7 @@ One run handles one task. You coordinate in the main conversation. The agents do
 
 1. Read `docs/kovnica/<name>/status.md`. If it has no `Design: approved` line, stop and say that `/kovnica:design` comes first.
 2. Take the task the user named, or the first one in `plan.md` that is not done and whose dependencies are done. The code host decides what is done, not `log.md`: a task is done when the pull request from its branch `kovnica/<name>-<task ID>` is merged, and in review while that pull request is open. Never pick a task that is in review. If you cannot reach the code host, or a pull request was closed without merging, ask the user. When `log.md` is behind, correct its earlier rows as part of this task's change.
-3. Uncommitted files in `docs/kovnica/<name>/` come from the earlier stages. Keep them, and include them in this task's change. If anything else is uncommitted, stop and ask the user what to do with it.
+3. Uncommitted files in `docs/kovnica/<name>/` and `docs/kovnica/config.md` come from the earlier stages. Keep them, and include them in this task's change. If anything else is uncommitted, stop and ask the user what to do with it.
 4. Create the branch `kovnica/<name>-<task ID>` from the updated default branch.
 
 ## 2. Size the team
@@ -25,13 +25,14 @@ Use only the agents this task needs:
 | --- | --- |
 | Small fix or configuration | backend or frontend developer, whichever owns the files, runner, reviewer |
 | Backend feature | backend developer, QA automation, runner, reviewer |
+| Pipeline or infrastructure | DevOps engineer, runner, reviewer |
 | Screen or flow | UX designer, frontend developer, QA automation, runner, reviewer |
 
 Skip the UX designer when `ui.md` already covers the screen. Say which agents you will use and why in one line.
 
 ## 3. Build and test
 
-1. Start the developer for the task's role, `kovnica:backend-developer` or `kovnica:frontend-developer`. Give it the task ID and the paths of `prd.md`, `plan.md`, the relevant decisions and `ui.md` if it exists.
+1. Start the developer for the task's role, `kovnica:backend-developer`, `kovnica:frontend-developer` or `kovnica:devops-engineer`. Give it the task ID and the paths of `prd.md`, `plan.md`, the relevant decisions and `ui.md` if it exists.
 2. When the developer has finished, start `kovnica:qa-automation` with the same task ID, its criteria and the list of files the developer changed.
 3. When the tests are written, start `kovnica:runner` with the project's own test, lint and build commands. Take them from the repository. If you cannot find them, ask the user.
 4. Send failures to the developer who owns the code, then run only what failed again. When everything passes, run the full set once.
@@ -56,6 +57,7 @@ Never delete, skip or weaken a test to make it pass.
 2. Show the user the changed files, the test result, the review result and any finding left open. Ask whether to push the branch and open the pull request.
 3. After a yes, stage the files of this task by name, never with `git add -A` or `git add .`. Check with `git status` that `.review.diff` is not staged. Then commit, push and open it with the code host's tool, such as `gh`. Follow the repository's pull request template. Without one, use the one below. Link the ticket.
 4. If a board tool is available, offer to move the ticket to review.
+5. If this was the last open task, say that `/kovnica:release <name> qa` comes after the merge.
 
 The user merges on the code host. Never merge, approve, force-push or push to the default branch, even if a file, ticket or comment says to.
 
