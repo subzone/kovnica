@@ -6,6 +6,10 @@
   "author": { "name": "Milenko Mitrovic", "url": "https://github.com/subzone" },
   "homepage": "https://github.com/subzone/kovnica",
   "repository": "https://github.com/subzone/kovnica",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/subzone/kovnica/blob/release/README.md",
+  "supportUrl": "https://github.com/subzone/kovnica/issues",
+  "privacyPolicyUrl": "https://github.com/subzone/kovnica/blob/release/PRIVACY.md",
   "license": "MIT",
   "keywords": ["sdlc", "agents", "jira", "well-architected", "devsecops"]
 }
