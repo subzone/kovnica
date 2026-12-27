@@ -20,7 +20,7 @@ One run handles one task, or up to three if the user asks for more. Each task ge
 
 ### More than one task
 
-Take several tasks only when the user named them or gave a number. Work on them one after another, never at the same time.
+Take several tasks only when the user named them or gave a number. If they ask for more than three, take the first three that qualify, and say which ones are left for the next run. Work on them one after another, never at the same time.
 
 - The documents of this work must already be on the default branch, because every task starts from there. If they are not, take one task and say that the others can follow after its merge.
 - Take only tasks whose dependencies are merged. Leave out a task that would probably change the same files as another task of this run or an open pull request, and say which and why.

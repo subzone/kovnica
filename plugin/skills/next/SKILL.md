@@ -16,7 +16,7 @@ You only read here. Change no file, and run nothing that changes the repository 
 
 ## 2. Read the state
 
-Read `status.md`, `plan.md`, `releases.md` and `verification.md` in that folder, as far as they exist, and the environments in `docs/kovnica/config.md`. Ask the code host which pull requests from branches that start with `kovnica/<name>-` are open or merged. They hold a task or the records of a check. The code host decides what is done, not `log.md`. If you cannot reach it, say so and mark the state of the tasks as unknown.
+Read `status.md`, `plan.md`, `releases.md` and `verification.md` in that folder, as far as they exist, and the environments in `docs/kovnica/config.md`. Ask the code host which pull requests from branches that start with `kovnica/<name>-` are open or merged. They hold a task or the records of a check. The code host decides what is done, not `log.md`. If you cannot reach it and the design is approved, do not go through the table in step 3: say that the state of the tasks is unknown, name restoring the access as the next step, and stop.
 
 ## 3. Choose the next step
 
