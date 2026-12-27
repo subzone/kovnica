@@ -16,7 +16,7 @@ You only read here. Change no file, and run nothing that changes the repository 
 
 ## 2. Read the state
 
-Read `status.md`, `plan.md`, `releases.md` and `verification.md` in that folder, as far as they exist, and the environments in `docs/kovnica/config.md`. Ask the code host which pull requests from branches that start with `kovnica/<name>-` are open or merged. They hold a task or the records of a check. The code host decides what is done, not `log.md`. If you cannot reach it and the design is approved, do not go through the table in step 3: say that the state of the tasks is unknown, name restoring the access as the next step, and stop.
+Read `status.md`, `plan.md`, `releases.md` and `verification.md` in that folder, as far as they exist, and the environments in `docs/kovnica/config.md`. Find the code host only through the remote address of this checkout. Ask it which pull requests from branches that start with `kovnica/<name>-` are open or merged. They hold a task or the records of a check. The code host decides what is done, not `log.md`. If there is no remote address, or one request to it fails, do not look for the repository elsewhere, such as in the documents. If the design is approved then, do not go through the table in step 3: say that the state of the tasks is unknown, name restoring the access as the next step, and stop.
 
 ## 3. Choose the next step
 
@@ -27,8 +27,9 @@ Take the first line that fits:
 | No `Scope: approved` line | `/kovnica:intent <name>`, to finish the scope |
 | No `Design: approved` line | `/kovnica:design <name>` |
 | A pull request of this work waits for the user, tasks or records | Review and merge it, with its link |
-| A board tool is available, and tasks in `plan.md` have no ticket | `/kovnica:tickets <name>`, optional. Name the step after it too |
+| A board tool is available, and tasks in `plan.md` have no ticket | `/kovnica:tickets <name>`. Say under "Open" that it is optional and what follows it |
 | A task is open and the tasks it depends on are merged | `/kovnica:build <name>` |
+| All tasks are merged, and `plan.md` needs no deployment | Nothing is left. Suggest `/kovnica:intent` for new work |
 | The newest merged commit does not run in QA | `/kovnica:release <name> qa` |
 | It runs in QA, but has no `Verified:` line for that commit | `/kovnica:verify <name>` |
 | It is verified, but not in production | `/kovnica:release <name> production` |
@@ -50,7 +51,7 @@ Ask one question at a time and wait for the answer. If this session has a tool t
 
 ## End of the run
 
-End with these three lines and nothing after them:
+End with these three lines and nothing after them. Keep the bullets and the bold labels:
 
 - **Result:** where the work stands, in one sentence.
 - **Open:** what waits for someone, with links, or "nothing".

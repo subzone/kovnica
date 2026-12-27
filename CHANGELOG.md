@@ -7,6 +7,7 @@
 - Every command ends the same way: result, what is open, next step.
 - Setup, design, tickets and build ask for Sonnet in the main conversation while they run. Intent, verify and release keep your model.
 - `/kovnica:build` takes up to three tasks in one run, each with its own review, pull request and approval.
+- Design changes always go back to the architect, and build says which tasks and agents it will use before it starts.
 - Agents have colors by kind of work.
 - The documentation moved to [kovnica.mymilenko.com](https://kovnica.mymilenko.com/). The old address redirects there.
 

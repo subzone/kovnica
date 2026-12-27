@@ -2,7 +2,7 @@
 
 Kovnica is a plugin for Claude Code that takes a described intent from your board to production with a team of specialist agents. You approve the scope, the design, the merge and the release. The name is Serbian for a mint, the place where metal is struck into something you can use.
 
-**Status:** early version. Every step except the security test has run on a small sample app with pretend environments. It has not run on a real project or cloud account yet.
+**Status:** early version. Every step except the security test has run on a small sample app with pretend environments, some of them only in an earlier version. It has not run on a real project or cloud account yet.
 
 ## What works today
 
@@ -21,7 +21,7 @@ Each agent runs on the cheapest model expected to suit its job: Haiku for ticket
 
 Kovnica is tested in Claude Code only. Its agents do most of the work, and not every Claude app loads a plugin's agents.
 
-Your main conversation can cost more than the agents. The setup, design, tickets and build commands therefore ask for Sonnet there when you type them. The other commands keep the model you chose, because they rest on judgment. Sonnet applies until Claude ends its turn, and later messages use your own model again. In our first test, a build with the main conversation on Sonnet completed every step for less than half the main conversation's cost on Opus. That is one run of each on different tasks, so treat it as a starting point.
+Your main conversation can cost more than the agents. The setup, design, tickets and build commands therefore ask for Sonnet there when you type them. The other commands keep the model you chose, because they rest on judgment. Sonnet applies until Claude ends its turn. If you then type an answer, the rest runs on your own model again. To stay on Sonnet, choose it for the whole session. In our first test, a build with the main conversation on Sonnet completed every step for less than half the main conversation's cost on Opus. That is one run of each on different tasks, so treat it as a starting point.
 
 ## Documentation
 

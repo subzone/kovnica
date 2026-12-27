@@ -22,7 +22,7 @@ A developer moves to Opus only after two failed fixes of the same check. Your **
 | setup, design, tickets, build | Asks for Sonnet |
 | next, intent, verify, release | Keeps the model you chose |
 
-Sonnet applies when you type the command, and only [until Claude ends its turn](https://code.claude.com/docs/en/skills#frontmatter-reference). If you then write another message, it runs on your own model. The same page lists cases where your model stays, such as model restrictions.
+Sonnet applies when you type the command, and only [until Claude ends its turn](https://code.claude.com/docs/en/skills#frontmatter-reference). If you then type an answer, everything after it runs on your own model. The same page lists cases where your model stays, such as model restrictions.
 
 Having Kovnica enabled also adds about 750 tokens to every session. That is Claude Code's own estimate, which you can see with `claude plugin details kovnica`.
 
@@ -41,9 +41,11 @@ The main conversation ran on Opus. It made up most of the cost.
 
 In a second build, the main conversation ran on Sonnet. It completed every step, and that conversation cost $0.29 instead of $0.64. This compares one run of each on two different tasks, so treat it as a hint.
 
+A trial of 0.4.0 on December 27, 2026 showed this limit. In a build of two tasks, the answer after the first task ended the Sonnet part, and Opus coordinated the second. That trial answered by typing. Whether picking an option keeps Sonnet has not been tested. The whole trial cost $5.49.
+
 ## Spend less
 
-- To stay on Sonnet for a whole session, run `/model sonnet`. This [also becomes your default](https://code.claude.com/docs/en/model-config) for new sessions. To switch for one session only, run `/model` and press `s` on the row.
+- Run `/model sonnet` before a build with several tasks, so that your answers do not move the work to a more expensive model. This [also becomes your default](https://code.claude.com/docs/en/model-config) for new sessions. To switch for one session only, run `/model` and press `s` on the row.
 - [Check `availableModels`](setup.md#4-check-your-model-settings), so that the agents run on the models they ask for.
 - Start a new session for each command. The state is in files, so nothing is lost.
 - Name a token budget during the intent questions. It is recorded in the requirements. Kovnica does not measure your use or stop when you reach it.

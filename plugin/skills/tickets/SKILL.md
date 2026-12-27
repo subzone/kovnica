@@ -33,8 +33,8 @@ For an approval, offer to approve, to change something or to stop, and recommend
 
 ## End of the run
 
-End every run with these three lines and nothing after them. After an early stop, "Next" names what removes the cause:
+These three lines close a run. A message that asks a question is not the end, so leave them out there and write them after the last answer. Keep the bullets and the bold labels, name one step under "Next", and write nothing after it. After an early stop, "Next" names what removes the cause.
 
 - **Result:** what was done, or why it stopped, in one sentence.
 - **Open:** links and items that are missing or wrong, or "nothing".
-- **Next:** `/kovnica:build <name>`.
+- **Next:** `/kovnica:build <name>`, and nothing else.

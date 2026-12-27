@@ -30,6 +30,7 @@ Shows where the work stands, from the scope to production, and names one next st
 
 - **Reads:** the documents of the work, and its pull requests on your code host.
 - **Writes:** nothing.
+- **Stops:** when the design is approved and it cannot reach the code host, because the state of the tasks is then unknown.
 
 It can start `/kovnica:design` for you. It gives you every other command to type yourself, because those need your own words or change something outside the documents.
 
@@ -55,7 +56,7 @@ Turns the approved scope into decisions and a plan.
 
 - **Needs:** an approved scope.
 - **Writes:** `plan.md` and numbered files in `adr/`.
-- **Agent:** architect.
+- **Agent:** architect. It also makes the changes you ask for.
 
 Before you see the design, Kovnica checks that every acceptance criterion belongs to a task and that no task depends on itself.
 
@@ -79,7 +80,7 @@ Takes one task to a reviewed pull request, or up to three tasks one after anothe
 - **Branch:** `kovnica/<name>-<task ID>`, from the updated default branch.
 - **Writes:** code and tests, a row in `log.md`, and `ui.md` if a screen is designed.
 
-The team depends on the task:
+Before it starts, it names the tasks and the agents. The team depends on the task:
 
 | Task | Agents |
 | --- | --- |

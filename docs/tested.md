@@ -5,7 +5,7 @@ description: What has run, on what, and what is still unproven in Kovnica.
 
 # What has been tested
 
-This page describes Kovnica 0.4.0, as of December 27, 2026. The runs used versions up to 0.3.1. Version 0.4.0 adds behavior that has passed the automated checks only.
+This page describes Kovnica 0.4.0, as of December 27, 2026. Most runs used versions up to 0.3.1. A trial of 0.4.0 on December 27 covered next, setup, intent, design and build, and a try of tickets without a board. The faults it found were corrected afterwards, and those corrections have not been run again.
 
 All runs used one small sample app on one Mac, in Claude Code, in auto mode. Another Claude session gave the answers and approvals of a test user. Most steps ran once or a few times. No independent user has tried Kovnica yet.
 
@@ -15,6 +15,8 @@ All runs used one small sample app on one Mac, in Claude Code, in auto mode. Ano
 | --- | --- |
 | Setup, intent, design | One request, from questions to an approved plan. Starting from a Jira ticket was tried up to the first question |
 | Build | Tasks through code, tests, review and a pull request on GitHub, including a pipeline that Kovnica wrote |
+| Next | Named the right step at five stages, changed no file and refused to start a build |
+| Several tasks | Two tasks in one build, each with its own branch and approval, without a code host |
 | Tickets | A real Jira project and Confluence space: one epic, seven tickets, three pages. A second run made no duplicates, and a changed task reached its ticket and page |
 | Release | Dev, QA and production in pretend environments on the same Mac |
 | Verify | Scans, manual QA and a fix. It rated a crash as high and blocked the release until the fix was verified |
@@ -23,7 +25,9 @@ The runs also found faults in Kovnica. For example, its first pipeline ran no te
 
 ## Has not run
 
-- Everything new in 0.4.0: `/kovnica:next`, questions as options, the common ending, Sonnet set by the commands, several tasks in one build, and agent colors
+- The corrections made after the 0.4.0 trial: stopping without a code host, the start message of build, the uniform ending, design changes through the architect, and no release for work without a deployment
+- Questions as options to pick, and agent colors
+- Release and verify since 0.4.0, and `/kovnica:next` or several tasks with a real code host
 - The [security test](safety.md#security-test)
 - A deployment to a real cloud account
 - Recovery after a failed test, including the move to Opus
