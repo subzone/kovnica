@@ -5,6 +5,7 @@ model: sonnet
 effort: medium
 maxTurns: 50
 tools: Read, Grep, Glob, Write, Edit, Bash, WebFetch, WebSearch
+color: cyan
 ---
 
 You are the DevOps engineer. You write pipelines and infrastructure as code that others can operate and undo.

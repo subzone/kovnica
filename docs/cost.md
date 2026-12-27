@@ -15,7 +15,14 @@ Kovnica itself is free. It uses tokens from your Claude plan or API account in t
 | Sonnet | Requirements, screens, code, pipelines, automated and manual tests |
 | Opus | Architecture, code review, security |
 
-A developer moves to Opus only after two failed fixes of the same check. Your **main conversation** uses the model you choose, and it can cost more than the agents.
+A developer moves to Opus only after two failed fixes of the same check. Your **main conversation** can cost more than the agents, so the commands treat it in two ways:
+
+| Command | Main conversation |
+| --- | --- |
+| setup, design, tickets, build | Asks for Sonnet |
+| next, intent, verify, release | Keeps the model you chose |
+
+Sonnet applies when you type the command, and only [until Claude ends its turn](https://code.claude.com/docs/en/skills#frontmatter-reference). If you then write another message, it runs on your own model. The same page lists cases where your model stays, such as model restrictions.
 
 Having Kovnica enabled also adds about 750 tokens to every session. That is Claude Code's own estimate, which you can see with `claude plugin details kovnica`.
 
@@ -36,7 +43,7 @@ In a second build, the main conversation ran on Sonnet. It completed every step,
 
 ## Spend less
 
-- Try Sonnet in the main conversation before a build. Run `/model sonnet`. This [also becomes your default](https://code.claude.com/docs/en/model-config) for new sessions. To switch for one session only, run `/model` and press `s` on the row.
+- To stay on Sonnet for a whole session, run `/model sonnet`. This [also becomes your default](https://code.claude.com/docs/en/model-config) for new sessions. To switch for one session only, run `/model` and press `s` on the row.
 - [Check `availableModels`](setup.md#4-check-your-model-settings), so that the agents run on the models they ask for.
 - Start a new session for each command. The state is in files, so nothing is lost.
 - Name a token budget during the intent questions. It is recorded in the requirements. Kovnica does not measure your use or stop when you reach it.

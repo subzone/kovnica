@@ -2,6 +2,7 @@
 description: Create the board tickets and wiki pages for an approved Kovnica design.
 argument-hint: "[work name under docs/kovnica]"
 disable-model-invocation: true
+model: sonnet
 ---
 
 # From design to tickets
@@ -23,4 +24,17 @@ Work name: $ARGUMENTS
 6. Check the result against the files. Read each ticket and page once, and look for shortened text, changed characters or facts, missing links and wrong statuses. Send all differences back to the agent in one message, then check those items again. Report what is still wrong instead of calling it done.
 7. Write the key of the epic and the addresses of the pages in `status.md`, so that the next run finds them without a search.
 8. Report the links it created, and anything that failed. Tickets that already have a key in `plan.md` are updated, never created twice.
-9. Say that `/kovnica:build <name>` takes the first task.
+
+## Asking the user
+
+Ask one question at a time and wait for the answer. If this session has a tool that shows a question with options to pick, use it. Otherwise number the options. Put the one you recommend first and say why in a few words. The user can always answer in their own words.
+
+For an approval, offer to approve, to change something or to stop, and recommend none of them. Picking "approve" is an explicit yes. No answer, or an answer to a different question, is not.
+
+## End of the run
+
+End every run with these three lines and nothing after them. After an early stop, "Next" names what removes the cause:
+
+- **Result:** what was done, or why it stopped, in one sentence.
+- **Open:** links and items that are missing or wrong, or "nothing".
+- **Next:** `/kovnica:build <name>`.

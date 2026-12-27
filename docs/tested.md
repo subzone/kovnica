@@ -5,7 +5,7 @@ description: What has run, on what, and what is still unproven in Kovnica.
 
 # What has been tested
 
-This page describes Kovnica 0.3.7, as of December 26, 2026. The runs used versions up to 0.3.1, and the later ones changed the icon, this documentation, the folder layout and the wording of some instructions.
+This page describes Kovnica 0.4.0, as of December 27, 2026. The runs used versions up to 0.3.1. Version 0.4.0 adds behavior that has passed the automated checks only.
 
 All runs used one small sample app on one Mac, in Claude Code, in auto mode. Another Claude session gave the answers and approvals of a test user. Most steps ran once or a few times. No independent user has tried Kovnica yet.
 
@@ -23,6 +23,7 @@ The runs also found faults in Kovnica. For example, its first pipeline ran no te
 
 ## Has not run
 
+- Everything new in 0.4.0: `/kovnica:next`, questions as options, the common ending, Sonnet set by the commands, several tasks in one build, and agent colors
 - The [security test](safety.md#security-test)
 - A deployment to a real cloud account
 - Recovery after a failed test, including the move to Opus

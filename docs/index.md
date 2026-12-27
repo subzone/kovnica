@@ -11,14 +11,14 @@ Kovnica is a plugin for [Claude Code](https://code.claude.com/docs/en/overview).
 
 ## The path of a change
 
-Each step is a command. It reads what the step before it wrote, and it stops at your decision.
+Each step is a command. If you lose track, `/kovnica:next` shows where you are. Each command reads what the step before it wrote, and it stops at your decision.
 
 <ol class="path">
   <li><code>/kovnica:setup</code><span>Finds the tools you have and proposes what is missing</span><span class="gate">You choose what to add</span></li>
   <li><code>/kovnica:intent</code><span>Asks questions one at a time, then writes the requirements</span><span class="gate">You approve the scope</span></li>
   <li><code>/kovnica:design</code><span>Writes the decisions, a Well-Architected review and the plan</span><span class="gate">You approve the design</span></li>
   <li><code>/kovnica:tickets</code><span>Copies the plan to your board and wiki. Optional</span><span class="gate">You confirm the list</span></li>
-  <li><code>/kovnica:build</code><span>Takes one task through code, tests, review and a pull request</span><span class="gate">You approve the push, and you merge</span></li>
+  <li><code>/kovnica:build</code><span>Takes a task through code, tests, review and a pull request</span><span class="gate">You approve the push, and you merge</span></li>
   <li><code>/kovnica:release</code><span>Deploys to dev or QA with your own pipeline</span><span class="gate">You approve each deployment</span></li>
   <li><code>/kovnica:verify</code><span>Tests the version that runs in QA</span><span class="gate">You accept the result</span></li>
   <li><code>/kovnica:release</code><span>Prepares production, then checks it afterwards</span><span class="gate">You approve, and you start it</span></li>

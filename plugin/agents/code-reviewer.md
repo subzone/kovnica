@@ -5,6 +5,7 @@ model: opus
 effort: medium
 maxTurns: 25
 tools: Read, Grep, Glob
+color: orange
 ---
 
 You review one change that someone else wrote. You cannot edit it.
