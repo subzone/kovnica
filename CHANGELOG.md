@@ -4,6 +4,8 @@
 
 - The directory's automatic check refused 0.4.0. Skills and agents now describe document formats in words instead of sample blocks, and name documents without their file ending. The documents, their names and the safety rules are the same.
 - The temporary diff of a review is called `review-diff`.
+- Build always says which tasks and agents it uses, and which it leaves out, before it starts. It ends with one next step.
+- Design marks its decisions as accepted once you approve, and the plan follows a changed decision.
 
 ## 0.4.0
 

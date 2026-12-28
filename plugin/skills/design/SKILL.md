@@ -15,10 +15,10 @@ Kovnica documents are Markdown files. Their names here leave out the ending `md`
 1. Read `docs/kovnica/<name>/status`. If it has no `Scope: approved` line, stop and say that `/kovnica:intent` comes first.
 2. Give the path of `prd` to the `kovnica:architect` agent. It writes numbered files in `adr/`, and `plan`.
 3. The agent may return questions that only the user can answer. Ask them, then send the answers back to it.
-4. Check the result yourself: every acceptance criterion appears in at least one task, and no task depends on itself through others. Send gaps back once.
+4. Check the result yourself: every acceptance criterion appears in at least one task, no task depends on itself through others, and `plan` agrees with the files in `adr/`. Send gaps back once.
 5. Show the user each decision in one line, the high risks, the number of tasks and the estimated cloud cost. Ask whether they approve the design. If they want a change, send it to the `kovnica:architect` agent, check the result as in step 4 and ask again. Never edit the decisions or `plan` yourself, even for a small change, so that the review, the threats and the tasks still fit together.
 
-When the user approves, add `Design: approved by <name>, <date>` to `status`. Only an explicit yes from the user in this conversation counts.
+When the user approves, add `Design: approved by <name>, <date>` to `status`, and change the status in each file in `adr/` from "proposed" to "accepted". That is the only edit you make there. Only an explicit yes from the user in this conversation counts.
 
 ## Asking the user
 

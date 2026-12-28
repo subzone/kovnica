@@ -18,8 +18,9 @@ Kovnica documents are Markdown files. Their names here leave out the ending `md`
 1. Read `docs/kovnica/<name>/status`. If it has no `Design: approved` line, stop and say that `/kovnica:design` comes first.
 2. Take the task the user named, or the first one in `plan` that is not done and whose dependencies are done. The code host decides what is done, not `log`: a task is done when the pull request from its branch `kovnica/<name>-<task ID>` is merged, and in review while that pull request is open. Never pick a task that is in review. If a board tool is available, offer to move the tickets of merged tasks to done. If you cannot reach the code host, or a pull request was closed without merging, ask the user. When `log` is behind, correct its earlier rows as part of this task's change, from the descriptions of the pull requests.
 3. Uncommitted files in `docs/kovnica/<name>/` and `docs/kovnica/config` come from the earlier stages. Keep them, and include them in this task's change. If anything else is uncommitted, stop and ask the user what to do with it.
-4. Choose the agents as in section 2. Before you create a branch or start an agent, tell the user in one short message: the tasks of this run in order, any task left out and why, and the agents for the first task with the reason. Do not wait for an answer to it.
-5. Create the branch `kovnica/<name>-<task ID>` from the updated default branch.
+4. Choose the agents as in section 2.
+5. Always write the start message to the user, even for one small task. It has three lines: **Tasks** in order, with any task left out and why. **Agents** for the first task, with the reason. **Not used:** each agent that section 2 lists for this kind of task but you leave out, and why, or "none". Do not wait for an answer to it.
+6. Only after that message, create the branch `kovnica/<name>-<task ID>` from the updated default branch.
 
 ### More than one task
 
@@ -100,4 +101,4 @@ These three lines close a run. A message that asks a question is not the end, so
 
 - **Result:** what was done, or why it stopped, in one sentence.
 - **Open:** findings left open, and each pull request to merge, with its link, or "nothing".
-- **Next:** merge the pull request, then `/kovnica:build <name>` for the next task. If no task is left, `/kovnica:release <name> qa` after the merge. If `plan` needs no deployment, say that the merge finishes the work, and name no release.
+- **Next:** one command, for after the merge: `/kovnica:build <name>` if a task is left, otherwise `/kovnica:release <name> qa`. If `plan` needs no deployment, say that the merge finishes the work, and name no command.
