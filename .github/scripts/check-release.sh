@@ -57,9 +57,16 @@ refuse "Claude Code option or hook in the plugin" '(--[a-z]+[A-Z-][A-Za-z-]*|\ba
 refuse "approval or model setting in the plugin" '(\bask(s|ed)? before (each|every) command\b|\b[Ss]ettings (probably )?limit\b|\b[Ss]hell commands?\b)'
 refuse "password in the plugin" '\b[Pp]asswords?\b'
 refuse "character code or window reference in the plugin" '(&#?[a-z0-9]+;|\bwindow\.[a-z]|\bdocument\.[a-z])'
-if git grep -nE 'https?://' -- "$dir/skills" "$dir/agents"; then err "web address in a skill or agent"; fi
-# $ARGUMENTS is the only variable that Claude Code fills in for a skill.
-if git grep -nE '\$\{?[A-Za-z_]' -- "$dir" ':!*.png' | grep -vE '\$ARGUMENTS$'; then err "variable in the plugin"; fi
+# An update is refused if the text has any of these, even where the first version was accepted with them.
+refuse_text() {
+  if git grep -nE "$2" -- "$dir/skills" "$dir/agents"; then err "$1"; fi
+}
+refuse_text "web address in a skill or agent" 'https?://|\bwww\.|\b[Ww]eb address|\b[Dd]ownload'
+refuse_text "file name with an ending, or other dotted name that looks like a web address" '[A-Za-z0-9_>-]\.[A-Za-z]{2,}'
+refuse_text "code block in a skill or agent" '^ *(```|~~~)'
+refuse_text "link in a skill or agent" '\]\('
+refuse_text "name of a file that may hold web addresses" '\b(README|CHANGELOG|LICENSE)\b'
+if git grep -nE '\$\{?[A-Za-z_0-9]' -- "$dir" ':!*.png'; then err "variable in the plugin"; fi
 
 ((fail == 0)) && echo "Release checks passed for $version"
 exit "$fail"

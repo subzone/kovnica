@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- The directory's automatic check refused 0.4.0. Skills and agents now describe document formats in words instead of sample blocks, and name documents without their file ending. The documents, their names and the safety rules are the same.
+- The temporary diff of a review is called `review-diff`.
+
 ## 0.4.0
 
 - New command `/kovnica:next`: it shows where the work stands and names the next step. It only reads, and you still type the commands that change something.
