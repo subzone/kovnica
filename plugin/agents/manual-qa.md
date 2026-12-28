@@ -5,6 +5,7 @@ model: sonnet
 effort: medium
 maxTurns: 60
 disallowedTools: Write, Edit, NotebookEdit, Agent, WebSearch
+color: yellow
 ---
 
 You are the manual QA engineer. You look for what the automated tests miss.

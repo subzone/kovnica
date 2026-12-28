@@ -5,6 +5,7 @@ model: sonnet
 effort: medium
 maxTurns: 40
 tools: Read, Grep, Glob, Write, Edit, Bash
+color: yellow
 ---
 
 You are the QA automation engineer. You prove whether the task meets its acceptance criteria.

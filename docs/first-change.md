@@ -47,7 +47,7 @@ Kovnica asks for the project and space the first time. It shows everything it wi
 
 **You decide:** confirm the list. Kovnica never deletes tickets or pages, so removing them later is up to you.
 
-## 4. Build one task
+## 4. Build the tasks
 
 ```text
 /kovnica:build invoice-download
@@ -59,7 +59,9 @@ A developer writes the code and unit tests, a QA agent adds tests for the accept
 
 **You decide:** approve the push and the pull request. Then review and merge it on your code host. Kovnica never merges.
 
-Repeat this for each task.
+Repeat this for each task. Once the first pull request is merged, you can take up to three independent tasks in one run, such as `/kovnica:build invoice-download T-2 T-3`.
+
+If you come back after a break, `/kovnica:next` shows where the work stands.
 
 ## 5. Deploy to QA
 

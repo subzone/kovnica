@@ -28,3 +28,4 @@ The site is built by GitHub Pages from the `docs/` folder with Jekyll. Each page
 - Update the pages in the same change that alters a skill or an agent.
 - State only what the skills, the agents or official documentation say. `docs/tested.md` lists what has and has not run.
 - In the Pages settings, publish the `release` branch and the `/docs` folder, so that the site matches the released version.
+- `docs/CNAME` holds the site's domain. Without it, the site falls back to the github.io address.

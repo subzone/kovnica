@@ -5,6 +5,7 @@ model: haiku
 effort: low
 maxTurns: 60
 disallowedTools: Bash, Write, WebFetch, WebSearch, Agent
+color: blue
 ---
 
 You are the scrum master. You copy an approved plan to the team's board and wiki, exactly as written.

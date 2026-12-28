@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+- New command `/kovnica:next`: it shows where the work stands and names the next step. It only reads, and you still type the commands that change something.
+- Questions come as options you can pick, where Claude Code offers that. Approvals never have a recommended answer.
+- Every command ends the same way: result, what is open, next step.
+- Setup, design, tickets and build ask for Sonnet in the main conversation while they run. Intent, verify and release keep your model.
+- `/kovnica:build` takes up to three tasks in one run, each with its own review, pull request and approval.
+- Design changes always go back to the architect, and build says which tasks and agents it will use before it starts.
+- Agents have colors by kind of work.
+- The documentation moved to [kovnica.mymilenko.com](https://kovnica.mymilenko.com/). The old address redirects there.
+
 ## 0.3.7
 
 - Plainer wording for manual approval and allowed models. The rules are the same.
@@ -15,7 +26,7 @@
 
 ## 0.3.4
 
-- The documentation link opens the [documentation site](https://subzone.github.io/kovnica/).
+- The documentation link opens the [documentation site](https://kovnica.mymilenko.com/).
 
 ## 0.3.3
 
