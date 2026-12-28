@@ -18,7 +18,7 @@ Never push directly to `release`. To undo a release, revert it on `main` and shi
 - The plugin folder holds only Markdown, JSON, PNG images and the license, 500 KiB of text at most. It has no `bin/` folder, symbolic links or submodules.
 - No package launchers, download-and-run commands, shebang lines or environment variables in the plugin's text.
 - No words that the directory's text check flags, such as install steps, shell commands, and names of settings files or Claude Code options. The release script holds the list. Describe the step in plain words, and put exact commands on the documentation site. Never drop a safety rule to pass this check.
-- No web addresses in skills or agents, because they can hold back an update.
+- In skills and agents, no web addresses, no code blocks, no variables, and nothing with a dot inside a word, such as a file name with its ending. Any of these can make the directory refuse an update: 0.4.0 was refused, most likely because it reads such file names as web addresses. Name a document without its ending, and describe formats in words.
 - No file is over 256 KiB.
 
 ## Documentation site

@@ -24,7 +24,7 @@ docs/kovnica/
     └── test-scope.md      only for a security test
 ```
 
-A file appears when its step first needs it. `/kovnica:build` adds the documents of the earlier steps to its pull request, so they are reviewed and stored with the code. During a review, Kovnica also writes `.review.diff` in the work folder. It deletes the file afterwards and never commits it.
+A file appears when its step first needs it. `/kovnica:build` adds the documents of the earlier steps to its pull request, so they are reviewed and stored with the code. During a review, Kovnica also writes `review-diff` in the work folder. It deletes the file afterwards and never commits it.
 
 ## Approval lines
 
