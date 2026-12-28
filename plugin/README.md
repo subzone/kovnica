@@ -61,7 +61,7 @@ This section changes with every release that changes the behavior.
 - **The agents run on a more expensive model than described.** Haiku, Sonnet and Opus are probably not all allowed on your computer. The [setup page](https://kovnica.mymilenko.com/setup.html) shows how to allow them.
 - **No board or wiki is found.** Connect one, such as Atlassian for Jira and Confluence, then start a new session and run `/kovnica:setup`. Without a board, skip `/kovnica:tickets`. The other steps work from the files in `docs/kovnica/`.
 - **A command is blocked.** Claude or a rule on your computer refused it. Kovnica does not work around that. Allow the command yourself, or run it and tell Claude the result.
-- **A step says that an earlier step comes first.** It reads the approvals in `docs/kovnica/<name>/status.md`. Run the step it names.
+- **A step says that an earlier step comes first.** It reads the approvals in the status document in `docs/kovnica/<name>/`. Run the step it names.
 - **You lost track.** Run `/kovnica:next`.
 - **A run stopped halfway.** Start the same command again with the same name. Finished documents stay in `docs/kovnica/`, and tickets that already have a key are updated, not created twice.
 
