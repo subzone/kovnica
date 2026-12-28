@@ -5,7 +5,7 @@ description: Install Kovnica in Claude Code, connect your tools and check your s
 
 # Install and set up
 
-> Kovnica 0.3.6 was added to Anthropic's plugin directory in December 2026. If you don't find it there, install it from its [own repository](https://github.com/subzone/kovnica) as shown here.
+> Kovnica has been in Anthropic's plugin directory since December 2026. If you don't find it there, install it from its [own repository](https://github.com/subzone/kovnica) as shown here.
 
 ## 1. Install the plugin
 

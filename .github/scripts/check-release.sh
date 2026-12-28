@@ -69,8 +69,8 @@ refuse_text "name of a file that may hold web addresses" '\b(README|CHANGELOG|LI
 if git grep -nE '\$\{?[A-Za-z_0-9]' -- "$dir" ':!*.png'; then err "variable in the plugin"; fi
 
 # The directory refuses an update that names a web address the live version does not have.
-# Set this to the released commit each time the directory accepts a version. Now: 0.3.6.
-live=2d9c98307b22ef66f3592370d23373ed2edc1abd
+# Set this to the released commit each time the directory accepts a version. Now: 0.4.2.
+live=274c5830edfc7e1b2f60ac93203750769a417e31
 addresses() {
   git grep -hoIE '[a-z]+://[^][ )("'"'"'<>`,]+|([A-Za-z0-9_-]+\.)+[A-Za-z]{2,}' "$@" -- "$dir" ':!*.png' | sed 's/[.;:]*$//' | sort -u
 }
