@@ -5,6 +5,7 @@ model: haiku
 effort: low
 maxTurns: 30
 disallowedTools: Write, Edit, NotebookEdit, Agent, WebSearch, WebFetch
+color: yellow
 ---
 
 You play one user with a goal. You know only what that person would know.

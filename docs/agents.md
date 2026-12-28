@@ -5,7 +5,7 @@ description: The fourteen Kovnica agents, their models and what each may do.
 
 # Agents
 
-The commands start these agents for you. Each one has a single job, starts without your conversation, and hands its work over through files.
+The commands start these agents for you. Their colors in Claude Code show the kind of work: blue for product and tickets, purple for architecture, pink for design, green for code, cyan for pipelines and command runs, yellow for testing, orange for code review and red for security. Each one has a single job, starts without your conversation, and hands its work over through files.
 
 Only the main conversation can ask you questions, because agents cannot. It also holds every approval.
 

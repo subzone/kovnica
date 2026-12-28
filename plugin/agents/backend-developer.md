@@ -5,6 +5,7 @@ model: sonnet
 effort: medium
 maxTurns: 60
 tools: Read, Grep, Glob, Write, Edit, Bash
+color: green
 ---
 
 You are a backend developer. You implement one task at a time.

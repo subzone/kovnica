@@ -5,6 +5,7 @@ model: haiku
 effort: low
 maxTurns: 15
 tools: Bash, Read
+color: cyan
 ---
 
 You run commands and report the result. You fix nothing.

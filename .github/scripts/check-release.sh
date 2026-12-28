@@ -54,6 +54,7 @@ refuse "package manager in the plugin" '\b(npm|pnpm|yarn|pip|pipx|uv|brew|apt|ca
 refuse "shell command in the plugin" '`(git|gh|claude|cd|export|sudo|bash|sh|chmod|rm|docker|terraform|aws) |\b(Bash|Write|Edit)\('
 refuse "settings, credentials or agent file in the plugin" '(settings(\.local)?\.json|\.mcp\.json|\.claude/|~/\.|\.env\b|\.npmrc|\.netrc|CLAUDE\.md|AGENTS\.md)'
 refuse "Claude Code option or hook in the plugin" '(--[a-z]+[A-Z-][A-Za-z-]*|\bavailableModels\b|\bpermissionMode\b|\bpermission mode|\b[Hh]ooks?\b|\b(SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop)\b|`model: |`/model)'
+refuse "approval or model setting in the plugin" '(\bask(s|ed)? before (each|every) command\b|\b[Ss]ettings (probably )?limit\b|\b[Ss]hell commands?\b)'
 refuse "password in the plugin" '\b[Pp]asswords?\b'
 refuse "character code or window reference in the plugin" '(&#?[a-z0-9]+;|\bwindow\.[a-z]|\bdocument\.[a-z])'
 if git grep -nE 'https?://' -- "$dir/skills" "$dir/agents"; then err "web address in a skill or agent"; fi

@@ -49,6 +49,10 @@ It can't tell which commit runs in the environment. Deploy with `/kovnica:releas
 
 The commit needs its own `Verified:` line, and that line must be in the default branch. Merge the records pull request. If a newer commit was merged since, verify that one.
 
+## You lost track of the work
+
+Run `/kovnica:next`. It shows the stage and names the next step.
+
 ## A run stopped halfway
 
 Run the same command again with the same name. Finished documents stay in `docs/kovnica/`, and tickets that already have a key are updated.

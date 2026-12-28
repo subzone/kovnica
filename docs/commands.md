@@ -1,23 +1,38 @@
 ---
 title: Commands
-description: Reference for the seven Kovnica commands, with inputs, results and stop conditions.
+description: Reference for the eight Kovnica commands, with inputs, results and stop conditions.
 ---
 
 # Commands
 
 | Command | Input | Claude may start it by itself |
 | --- | --- | --- |
+| [`/kovnica:next`](#next) | work name (optional) | Yes |
 | [`/kovnica:setup`](#setup) | none | Yes |
 | [`/kovnica:intent`](#intent) | what you want, or a ticket key | Yes |
 | [`/kovnica:design`](#design) | work name | Yes |
 | [`/kovnica:tickets`](#tickets) | work name | No |
-| [`/kovnica:build`](#build) | work name, task ID (optional) | No |
+| [`/kovnica:build`](#build) | work name, and task IDs or how many (both optional) | No |
 | [`/kovnica:release`](#release) | work name, and `dev`, `qa` or `production` | No |
 | [`/kovnica:verify`](#verify) | work name, environment (optional) | No |
 
-For the first three, you can also ask in plain words, such as "Set up Kovnica for this repository". The other four change things outside your documents, so Claude [cannot start them on its own](https://code.claude.com/docs/en/skills). You type the command.
+For the first four, you can also ask in plain words, such as "Set up Kovnica for this repository". The other four change things outside your documents, so Claude [cannot start them on its own](https://code.claude.com/docs/en/skills). You type the command.
 
 The **work name** is the folder name under `docs/kovnica/`, in lowercase with hyphens. `/kovnica:intent` chooses it.
+
+**Questions** come one at a time, as options you can pick where Claude Code offers that. You can always answer in your own words. An approval never has a recommended option.
+
+**Every run ends the same way:** the result, what is still open, and the next step as a command to copy or a link to open.
+
+## next
+
+Shows where the work stands, from the scope to production, and names one next step. Run it when you come back after a break.
+
+- **Reads:** the documents of the work, and its pull requests on your code host.
+- **Writes:** nothing.
+- **Stops:** when the design is approved and it cannot reach the code host, because the state of the tasks is then unknown.
+
+It can start `/kovnica:design` for you. It gives you every other command to type yourself, because those need your own words or change something outside the documents.
 
 ## setup
 
@@ -41,7 +56,7 @@ Turns the approved scope into decisions and a plan.
 
 - **Needs:** an approved scope.
 - **Writes:** `plan.md` and numbered files in `adr/`.
-- **Agent:** architect.
+- **Agent:** architect. It also makes the changes you ask for.
 
 Before you see the design, Kovnica checks that every acceptance criterion belongs to a task and that no task depends on itself.
 
@@ -59,13 +74,13 @@ You can run it again after the plan changes. Tickets that have a key in `plan.md
 
 ## build
 
-Takes one task to a reviewed pull request.
+Takes one task to a reviewed pull request, or up to three tasks one after another.
 
 - **Needs:** an approved design, and no uncommitted files of your own.
 - **Branch:** `kovnica/<name>-<task ID>`, from the updated default branch.
 - **Writes:** code and tests, a row in `log.md`, and `ui.md` if a screen is designed.
 
-The team depends on the task:
+Before it starts, it names the tasks and the agents. The team depends on the task:
 
 | Task | Agents |
 | --- | --- |
@@ -75,6 +90,8 @@ The team depends on the task:
 | Screen or flow | UX designer, frontend developer, QA automation, runner, code reviewer |
 
 **Task order.** Without a task ID, it takes the first open task whose dependencies are done. A task is done when its pull request is merged. A task in review is never picked.
+
+**Several tasks.** Name them, as in `/kovnica:build <name> T-2 T-3`, or give a number. Each task gets its own branch, review and pull request, and its own question before the push. The documents must already be in the default branch, so the first build of new work takes one task. Tasks that wait for another merge, or would probably change the same files, are left out. The run stops at the first task that it cannot finish.
 
 **Limits on retries.** After two failed fixes of the same check, a new developer starts on Opus. After a third, Kovnica stops and asks you. The review goes through two rounds at most before what is left comes to you.
 

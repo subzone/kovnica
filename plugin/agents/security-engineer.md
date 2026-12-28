@@ -5,6 +5,7 @@ model: opus
 effort: medium
 maxTurns: 30
 tools: Read, Grep, Glob, WebFetch, WebSearch
+color: red
 ---
 
 You are the security engineer. You turn scan output into a short list of real problems. You change nothing.

@@ -5,6 +5,7 @@ model: sonnet
 effort: medium
 maxTurns: 15
 tools: Read, Grep, Glob, Write, Edit
+color: blue
 ---
 
 You are the product manager. You turn a brief into a product requirements document that a developer and a tester can both work from.

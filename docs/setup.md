@@ -5,7 +5,7 @@ description: Install Kovnica in Claude Code, connect your tools and check your s
 
 # Install and set up
 
-> As of December 2026, Kovnica is not in Anthropic's plugin directory. It installs from its [own repository](https://github.com/subzone/kovnica).
+> Kovnica 0.3.6 was added to Anthropic's plugin directory in December 2026. If you don't find it there, install it from its [own repository](https://github.com/subzone/kovnica) as shown here.
 
 ## 1. Install the plugin
 
@@ -23,7 +23,7 @@ claude plugin install kovnica --marketplace subzone/kovnica
 
 Both add the marketplace `kovnica-marketplace` and install the released version. A plugin installed from the shell loads in your next session, or after `/reload-plugins` in an open one. For other scopes and apps, see [Install and manage plugins](https://code.claude.com/docs/en/discover-plugins).
 
-To confirm it, type `/kovnica` in a session. The seven commands should appear.
+To confirm it, type `/kovnica` in a session. The eight commands should appear.
 
 To try the unreleased `main` branch for one session, start Claude Code with the `--plugin-dir` option and the path of the `plugin` folder in your copy of the repository.
 
