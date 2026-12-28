@@ -25,7 +25,7 @@ Your main conversation can cost more than the agents. The setup, design, tickets
 
 ## Documentation
 
-The [documentation site](https://kovnica.mymilenko.com/) covers installation and setup, a first change, every command and agent, safety and what has been tested.
+The [documentation site](https://subzone.github.io/kovnica/) covers installation and setup, a first change, every command and agent, safety and what has been tested.
 
 ## What it runs, reads and sends
 
@@ -34,7 +34,7 @@ The [documentation site](https://kovnica.mymilenko.com/) covers installation and
 - `/kovnica:next` only reads: the documents, and the state of the pull requests on your code host.
 - It writes documents under `docs/kovnica/` in your repository. `/kovnica:build` also changes code and tests on a new branch.
 - `/kovnica:build` runs your project's own test, lint and build commands. After you approve, it pushes the branch and opens a pull request with your code host's own tool and your sign-in there. It never merges.
-- `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. The skill tells Claude never to start or approve a production deployment. That is an instruction, not a lock: Claude works with your own code host sign-in. Block your production workflow on your computer and protect it on the code host, as the [safety page](https://kovnica.mymilenko.com/safety.html#lock-production) shows.
+- `/kovnica:release` starts your deployment workflow for dev or QA after you approve, and sends read-only requests to check the result. The skill tells Claude never to start or approve a production deployment. That is an instruction, not a lock: Claude works with your own code host sign-in. Block your production workflow on your computer and protect it on the code host, as the [safety page](https://subzone.github.io/kovnica/safety.html#lock-production) shows.
 - `/kovnica:release` and `/kovnica:verify` offer to save their records with a pull request.
 - `/kovnica:verify` runs the scan commands your repository has, and sends requests to the test environment you name. It adds no scanner.
 - The security test runs only with a scope file that you confirm. It sends single requests to the listed addresses, never to production. The agent sends them from your computer, so use manual approval during this test. Some read-only commands can still run without asking. It has no exploit code, does not guess sign-in details and sends no heavy traffic. It does not replace a penetration test by a qualified tester.
@@ -58,7 +58,7 @@ This section changes with every release that changes the behavior.
 
 ## Troubleshooting
 
-- **The agents run on a more expensive model than described.** Haiku, Sonnet and Opus are probably not all allowed on your computer. The [setup page](https://kovnica.mymilenko.com/setup.html) shows how to allow them.
+- **The agents run on a more expensive model than described.** Haiku, Sonnet and Opus are probably not all allowed on your computer. The [setup page](https://subzone.github.io/kovnica/setup.html) shows how to allow them.
 - **No board or wiki is found.** Connect one, such as Atlassian for Jira and Confluence, then start a new session and run `/kovnica:setup`. Without a board, skip `/kovnica:tickets`. The other steps work from the files in `docs/kovnica/`.
 - **A command is blocked.** Claude or a rule on your computer refused it. Kovnica does not work around that. Allow the command yourself, or run it and tell Claude the result.
 - **A step says that an earlier step comes first.** It reads the approvals in the status document in `docs/kovnica/<name>/`. Run the step it names.
