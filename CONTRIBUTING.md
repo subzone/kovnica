@@ -19,6 +19,7 @@ Never push directly to `release`. To undo a release, revert it on `main` and shi
 - No package launchers, download-and-run commands, shebang lines or environment variables in the plugin's text.
 - No words that the directory's text check flags, such as install steps, shell commands, and names of settings files or Claude Code options. The release script holds the list. Describe the step in plain words, and put exact commands on the documentation site. Never drop a safety rule to pass this check.
 - In skills and agents, no web addresses, no code blocks, no variables, and nothing with a dot inside a word, such as a file name with its ending. Any of these can make the directory refuse an update: 0.4.0 was refused, most likely because it reads such file names as web addresses. Name a document without its ending, and describe formats in words.
+- No web address or dotted name that the live directory version lacks. The directory refused 0.4.1 for the new documentation address. The release script compares the plugin with the commit in its `live` variable. Set that to the released commit each time the directory accepts a version. A new address needs an appeal.
 - No file is over 256 KiB.
 
 ## Documentation site
@@ -28,4 +29,4 @@ The site is built by GitHub Pages from the `docs/` folder with Jekyll. Each page
 - Update the pages in the same change that alters a skill or an agent.
 - State only what the skills, the agents or official documentation say. `docs/tested.md` lists what has and has not run.
 - In the Pages settings, publish the `release` branch and the `/docs` folder, so that the site matches the released version.
-- `docs/CNAME` holds the site's domain. Without it, the site falls back to the github.io address.
+- `docs/CNAME` holds the site's domain. Without it, the site falls back to the github.io address. The plugin itself links to the github.io address, which redirects to the domain, because the directory does not accept a new address in an update.

@@ -5,7 +5,7 @@ description: What has run, on what, and what is still unproven in Kovnica.
 
 # What has been tested
 
-This page describes Kovnica 0.4.1, as of December 28, 2026. Most runs used versions up to 0.3.1. A trial of 0.4.0 on December 27 covered next, setup, intent, design and build, and a try of tickets without a board. A shorter trial of 0.4.1 on December 28 ran intent, design, next and build once each. Both trials found faults, and most of the corrections have not been run again.
+This page describes Kovnica 0.4.2, as of December 28, 2026. Most runs used versions up to 0.3.1. A trial of 0.4.0 on December 27 covered next, setup, intent, design and build, and a try of tickets without a board. A shorter trial of 0.4.1 on December 28 ran intent, design, next and build once each. Version 0.4.2 only changes links. Both trials found faults, and most of the corrections have not been run again.
 
 All runs used one small sample app on one Mac, in Claude Code, in auto mode. Another Claude session gave the answers and approvals of a test user. Most steps ran once or a few times. No independent user has tried Kovnica yet.
 

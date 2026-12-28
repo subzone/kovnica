@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- The plugin links to the documentation at its earlier address, subzone.github.io/kovnica, which opens the current site. The directory refused 0.4.1 because its live version does not have the new address. Skills and agents are the same as in 0.4.1.
+
 ## 0.4.1
 
 - The directory's automatic check refused 0.4.0. Skills and agents now describe document formats in words instead of sample blocks, and name documents without their file ending. The documents, their names and the safety rules are the same.
